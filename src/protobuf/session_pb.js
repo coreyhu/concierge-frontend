@@ -279,7 +279,7 @@ if (goog.DEBUG && !COMPILED) {
  * @constructor
  */
 proto.PlaceResponse = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, proto.PlaceResponse.repeatedFields_, null);
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
 goog.inherits(proto.PlaceResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
@@ -2963,13 +2963,6 @@ proto.PlaceRequest.prototype.setSearchRadius = function(value) {
 
 
 
-/**
- * List of repeated fields within this message type.
- * @private {!Array<number>}
- * @const
- */
-proto.PlaceResponse.repeatedFields_ = [1];
-
 
 
 if (jspb.Message.GENERATE_TO_OBJECT) {
@@ -3001,8 +2994,8 @@ proto.PlaceResponse.prototype.toObject = function(opt_includeInstance) {
  */
 proto.PlaceResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    placesList: jspb.Message.toObjectList(msg.getPlacesList(),
-    proto.PlaceMsg.toObject, includeInstance),
+    place: (f = msg.getPlace()) && proto.PlaceMsg.toObject(includeInstance, f),
+    activity: (f = msg.getActivity()) && proto.ActivityBlockMsg.toObject(includeInstance, f),
     metadata: (f = msg.getMetadata()) && proto.ResponseMetadata.toObject(includeInstance, f)
   };
 
@@ -3043,9 +3036,14 @@ proto.PlaceResponse.deserializeBinaryFromReader = function(msg, reader) {
     case 1:
       var value = new proto.PlaceMsg;
       reader.readMessage(value,proto.PlaceMsg.deserializeBinaryFromReader);
-      msg.addPlaces(value);
+      msg.setPlace(value);
       break;
     case 2:
+      var value = new proto.ActivityBlockMsg;
+      reader.readMessage(value,proto.ActivityBlockMsg.deserializeBinaryFromReader);
+      msg.setActivity(value);
+      break;
+    case 3:
       var value = new proto.ResponseMetadata;
       reader.readMessage(value,proto.ResponseMetadata.deserializeBinaryFromReader);
       msg.setMetadata(value);
@@ -3079,18 +3077,26 @@ proto.PlaceResponse.prototype.serializeBinary = function() {
  */
 proto.PlaceResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getPlacesList();
-  if (f.length > 0) {
-    writer.writeRepeatedMessage(
+  f = message.getPlace();
+  if (f != null) {
+    writer.writeMessage(
       1,
       f,
       proto.PlaceMsg.serializeBinaryToWriter
     );
   }
-  f = message.getMetadata();
+  f = message.getActivity();
   if (f != null) {
     writer.writeMessage(
       2,
+      f,
+      proto.ActivityBlockMsg.serializeBinaryToWriter
+    );
+  }
+  f = message.getMetadata();
+  if (f != null) {
+    writer.writeMessage(
+      3,
       f,
       proto.ResponseMetadata.serializeBinaryToWriter
     );
@@ -3099,50 +3105,86 @@ proto.PlaceResponse.serializeBinaryToWriter = function(message, writer) {
 
 
 /**
- * repeated PlaceMsg places = 1;
- * @return {!Array<!proto.PlaceMsg>}
+ * optional PlaceMsg place = 1;
+ * @return {?proto.PlaceMsg}
  */
-proto.PlaceResponse.prototype.getPlacesList = function() {
-  return /** @type{!Array<!proto.PlaceMsg>} */ (
-    jspb.Message.getRepeatedWrapperField(this, proto.PlaceMsg, 1));
+proto.PlaceResponse.prototype.getPlace = function() {
+  return /** @type{?proto.PlaceMsg} */ (
+    jspb.Message.getWrapperField(this, proto.PlaceMsg, 1));
 };
 
 
 /**
- * @param {!Array<!proto.PlaceMsg>} value
+ * @param {?proto.PlaceMsg|undefined} value
  * @return {!proto.PlaceResponse} returns this
 */
-proto.PlaceResponse.prototype.setPlacesList = function(value) {
-  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+proto.PlaceResponse.prototype.setPlace = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
 };
 
 
 /**
- * @param {!proto.PlaceMsg=} opt_value
- * @param {number=} opt_index
- * @return {!proto.PlaceMsg}
- */
-proto.PlaceResponse.prototype.addPlaces = function(opt_value, opt_index) {
-  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.PlaceMsg, opt_index);
-};
-
-
-/**
- * Clears the list making it empty but non-null.
+ * Clears the message field making it undefined.
  * @return {!proto.PlaceResponse} returns this
  */
-proto.PlaceResponse.prototype.clearPlacesList = function() {
-  return this.setPlacesList([]);
+proto.PlaceResponse.prototype.clearPlace = function() {
+  return this.setPlace(undefined);
 };
 
 
 /**
- * optional ResponseMetadata metadata = 2;
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.PlaceResponse.prototype.hasPlace = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional ActivityBlockMsg activity = 2;
+ * @return {?proto.ActivityBlockMsg}
+ */
+proto.PlaceResponse.prototype.getActivity = function() {
+  return /** @type{?proto.ActivityBlockMsg} */ (
+    jspb.Message.getWrapperField(this, proto.ActivityBlockMsg, 2));
+};
+
+
+/**
+ * @param {?proto.ActivityBlockMsg|undefined} value
+ * @return {!proto.PlaceResponse} returns this
+*/
+proto.PlaceResponse.prototype.setActivity = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.PlaceResponse} returns this
+ */
+proto.PlaceResponse.prototype.clearActivity = function() {
+  return this.setActivity(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.PlaceResponse.prototype.hasActivity = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional ResponseMetadata metadata = 3;
  * @return {?proto.ResponseMetadata}
  */
 proto.PlaceResponse.prototype.getMetadata = function() {
   return /** @type{?proto.ResponseMetadata} */ (
-    jspb.Message.getWrapperField(this, proto.ResponseMetadata, 2));
+    jspb.Message.getWrapperField(this, proto.ResponseMetadata, 3));
 };
 
 
@@ -3151,7 +3193,7 @@ proto.PlaceResponse.prototype.getMetadata = function() {
  * @return {!proto.PlaceResponse} returns this
 */
 proto.PlaceResponse.prototype.setMetadata = function(value) {
-  return jspb.Message.setWrapperField(this, 2, value);
+  return jspb.Message.setWrapperField(this, 3, value);
 };
 
 
@@ -3169,7 +3211,7 @@ proto.PlaceResponse.prototype.clearMetadata = function() {
  * @return {boolean}
  */
 proto.PlaceResponse.prototype.hasMetadata = function() {
-  return jspb.Message.getField(this, 2) != null;
+  return jspb.Message.getField(this, 3) != null;
 };
 
 

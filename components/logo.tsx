@@ -6,5 +6,5 @@ interface LogoProps {
 }
 
 export function Logo(props: LogoProps) {
-    return <StitchesLogoIcon height={props.hw} width={props.hw}/>
+    return <StitchesLogoIcon height={props.hw} width={props.hw} />
 }

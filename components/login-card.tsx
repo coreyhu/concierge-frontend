@@ -55,7 +55,7 @@ function LoginCard() {
         <Link href="/signup" className="w-full ">
           <Button className="w-full">Login</Button>
         </Link>
-        <Link href="/signup" className="w-full">
+        <Link href="/signup" className="w-full" prefetch>
           <Button variant="secondary" className="w-full">
             Create an Account
           </Button>

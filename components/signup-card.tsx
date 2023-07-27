@@ -56,7 +56,7 @@ function SignupCard() {
           <Button className="w-full">Create Account</Button>
         </Link>
 
-        <Link href="/login" className="w-full">
+        <Link href="/login" className="w-full" prefetch>
           <Button variant="secondary" className="w-full">
             Login to an Existing Account
           </Button>

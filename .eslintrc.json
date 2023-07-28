@@ -5,17 +5,17 @@
         "node": true
     },
     "extends": [
+        "prettier",
         "next/core-web-vitals",
-        "standard-with-typescript",
-        "plugin:react/recommended",
         "plugin:tailwindcss/recommended"
     ],
     "parserOptions": {
+        "project": ["./tsconfig.json"],
         "ecmaVersion": "latest",
         "sourceType": "module"
     },
     "plugins": [
-        "react",
+        "prettier",
         "tailwindcss"
     ],
     "rules": {

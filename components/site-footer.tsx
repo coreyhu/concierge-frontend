@@ -8,9 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Icons } from "@/components/icons"
 import { Separator } from "@/components/ui/separator"
 import { siteConfig } from "@/config/site"
+import { IconBrandEnvato } from "@tabler/icons-react"
 
 function SiteFooter() {
   return (
@@ -18,7 +18,7 @@ function SiteFooter() {
       <div className="container pt-4">
         <div className="flex h-fit items-center space-x-4 justify-center md:justify-between md:flex-row flex-col sm:space-x-0 ">
           <Link href="/" className="mb-4 flex items-center sm:mb-0">
-            <Icons.logo className="m-1 h-6 w-6" />
+            <IconBrandEnvato className="m-1 h-6 w-6" />
             <span className="self-center whitespace-nowrap text-2xl font-semibold dark:text-white">
               {siteConfig.name}
             </span>

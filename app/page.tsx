@@ -18,20 +18,16 @@ export default function IndexPage() {
       </div>
       <div className="flex gap-4">
         <Link
-          href={siteConfig.links.docs}
-          target="_blank"
-          rel="noreferrer"
+          href={siteConfig.links.createItinerary}
           className={buttonVariants()}
         >
-          Documentation
+          Create an Itinerary
         </Link>
         <Link
-          target="_blank"
-          rel="noreferrer"
-          href={siteConfig.links.github}
+          href={siteConfig.links.login}
           className={buttonVariants({ variant: "outline" })}
         >
-          GitHub
+          Login
         </Link>
       </div>
     </section>

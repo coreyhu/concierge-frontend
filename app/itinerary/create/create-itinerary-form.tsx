@@ -31,7 +31,7 @@ import {
     PopoverTrigger,
 } from "@/components/ui/popover"
 import { toast } from "@/components/ui/use-toast"
-import { Calendar as CalendarIcon, MapPin } from "lucide-react"
+import { IconCalendar, IconMapPinFilled } from "@tabler/icons-react"
 
 const accountFormSchema = z.object({
     goal: z
@@ -103,8 +103,9 @@ export function CreateItineraryForm() {
                         name="location"
                         render={({ field }) => (
                             <FormItem className="flex flex-col">
-                                <FormLabel>
-                                    <MapPin className="inline h-4 w-4" /> Location
+                                <FormLabel className="flex flex-row items-center space-x-10">
+                                    <IconMapPinFilled className="h-4 w-4" />
+                                    Location
                                 </FormLabel>
                                 <FormControl>
                                     <Input
@@ -135,7 +136,7 @@ export function CreateItineraryForm() {
                                     <PopoverTrigger asChild>
                                         <FormControl>
                                             <Button
-                                                variant={"outline"}
+                                                variant="outline"
                                                 className={cn(
                                                     "w-[240px] pl-3 text-left font-normal",
                                                     !field.value && "text-muted-foreground"
@@ -146,7 +147,7 @@ export function CreateItineraryForm() {
                                                 ) : (
                                                     <span>Pick a date</span>
                                                 )}
-                                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                                <IconCalendar className="ml-auto h-4 w-4 opacity-50" />
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>

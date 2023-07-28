@@ -1,4 +1,4 @@
-import { Codesandbox } from 'lucide-react'
+import { IconBrandEnvato } from '@tabler/icons-react'
 
 
 interface LogoProps {
@@ -6,5 +6,5 @@ interface LogoProps {
 }
 
 export function Logo(props: LogoProps) {
-    return <Codesandbox height={props.hw} width={props.hw} />
+    return <IconBrandEnvato height={props.hw} width={props.hw} />
 }

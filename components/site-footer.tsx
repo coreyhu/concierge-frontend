@@ -10,49 +10,51 @@ import {
 } from "@/components/ui/card"
 import { Icons } from "@/components/icons"
 import { Separator } from "@/components/ui/separator"
+import { siteConfig } from "@/config/site"
 
 function SiteFooter() {
   return (
     <footer className="w-full rounded-none bg-slate-100 pb-10 shadow dark:bg-gray-900">
-      {/* container flex h-16 items-center space-x-4 sm:justify-between sm:space-x-0 */}
-      <div className="container flex max-w-screen-xl space-x-4 sm:justify-between md:py-8">
-        <Link href="/" className="mb-4 flex items-center sm:mb-0">
-          <Icons.logo className="m-1 h-6 w-6" />
-          <span className="self-center whitespace-nowrap text-2xl font-semibold dark:text-white">
-            Concierge
-          </span>
-        </Link>
+      <div className="container pt-4">
+        <div className="flex h-fit items-center space-x-4 justify-center md:justify-between md:flex-row flex-col sm:space-x-0 ">
+          <Link href="/" className="mb-4 flex items-center sm:mb-0">
+            <Icons.logo className="m-1 h-6 w-6" />
+            <span className="self-center whitespace-nowrap text-2xl font-semibold dark:text-white">
+              {siteConfig.name}
+            </span>
+          </Link>
 
-        <ul className="mb-6 flex flex-wrap items-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:mb-0">
-          <li>
-            <Link href="#" className="mr-4 hover:underline md:mr-6 ">
-              About
-            </Link>
-          </li>
-          <li>
-            <Link href="#" className="mr-4 hover:underline md:mr-6">
-              Privacy Policy
-            </Link>
-          </li>
-          <li>
-            <Link href="#" className="mr-4 hover:underline md:mr-6 ">
-              Licensing
-            </Link>
-          </li>
-          <li>
-            <Link href="#" className="hover:underline">
-              Contact
-            </Link>
-          </li>
-        </ul>
-      </div>
-      <Separator className="mx-auto my-4 w-3/4" />
-      <div className="block text-sm text-gray-500 dark:text-gray-400 sm:text-center">
-        © 2023{" "}
-        <Link href="https://flowbite.com/" className="hover:underline">
-          Concierge
-        </Link>
-        . All Rights Reserved.
+          <ul className="flex flex-wrap items-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:mb-0">
+            <li>
+              <Link href="#" className="mr-4 hover:underline md:mr-6 ">
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="#" className="mr-4 hover:underline md:mr-6">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="#" className="mr-4 hover:underline md:mr-6 ">
+                Licensing
+              </Link>
+            </li>
+            <li>
+              <Link href="#" className="hover:underline">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <Separator className="mx-auto my-4" />
+        <div className="block text-sm text-gray-500 dark:text-gray-400 text-center md:text-left">
+          © 2023{" "}
+          <Link href="https://flowbite.com/" className="hover:underline">
+            {siteConfig.name}
+          </Link>
+          . All Rights Reserved.
+        </div>
       </div>
     </footer>
   )

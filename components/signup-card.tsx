@@ -18,7 +18,7 @@ function SignupCard() {
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">Sign Up</CardTitle>
         <CardDescription>
-          Enter your email and password below to create your account
+          Enter your email and password to create a new account
         </CardDescription>
       </CardHeader>
       <CardContent className="grid w-full gap-4">

@@ -1,4 +1,4 @@
-import { StitchesLogoIcon } from '@radix-ui/react-icons'
+import { Codesandbox } from 'lucide-react'
 
 
 interface LogoProps {
@@ -6,5 +6,5 @@ interface LogoProps {
 }
 
 export function Logo(props: LogoProps) {
-    return <StitchesLogoIcon height={props.hw} width={props.hw} />
+    return <Codesandbox height={props.hw} width={props.hw} />
 }

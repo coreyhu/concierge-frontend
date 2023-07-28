@@ -18,7 +18,7 @@ function LoginCard() {
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">Log In</CardTitle>
         <CardDescription>
-          Enter your email and password below to log in
+          Log in to your existing Concierge account with your email and password
         </CardDescription>
       </CardHeader>
       <CardContent className="grid w-full gap-4">

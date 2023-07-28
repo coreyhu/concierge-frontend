@@ -5,6 +5,7 @@ import { NavItem } from "@/types/nav"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { Icons } from "@/components/icons"
+import { Button } from "@/components/ui/button"
 
 interface MainNavProps {
   items?: NavItem[]
@@ -30,7 +31,9 @@ export function MainNav({ items }: MainNavProps) {
                     item.disabled && "cursor-not-allowed opacity-80"
                   )}
                 >
-                  {item.title}
+                  <Button variant="ghost">
+                    {item.title}
+                  </Button>
                 </Link>
               )
           )}

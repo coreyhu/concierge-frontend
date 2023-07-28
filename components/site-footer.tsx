@@ -16,7 +16,7 @@ function SiteFooter() {
   return (
     <footer className="w-full rounded-none bg-slate-100 pb-10 shadow dark:bg-gray-900">
       <div className="container pt-4">
-        <div className="flex h-fit flex-col items-center justify-center space-x-4 sm:space-x-0 md:flex-row md:justify-between ">
+        <div className="flex h-fit flex-col items-center justify-center space-x-4 sm:space-x-0 md:flex-row md:justify-between">
           <Link href="/" className="mb-4 flex items-center sm:mb-0">
             <IconBrandEnvato className="m-1 h-6 w-6" />
             <span className="self-center whitespace-nowrap text-2xl font-semibold dark:text-white">

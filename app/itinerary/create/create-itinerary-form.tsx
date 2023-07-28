@@ -18,13 +18,14 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { toast } from "@/components/ui/use-toast"
-import { IconCalendar, IconMapPinFilled } from "@tabler/icons-react"
+import { useToast } from "@/components/ui/use-toast"
+import { IconCalendar, IconTargetArrow, IconCalendarEvent, IconHourglassHigh, IconHourglassLow, IconCurrentLocation, IconChevronRight } from "@tabler/icons-react"
 
 const accountFormSchema = z.object({
   goal: z.string().max(60, {
@@ -33,14 +34,18 @@ const accountFormSchema = z.object({
   itinerary_date: z.date({
     required_error: "An itinerary date is required.",
   }),
-  start_time: z.date({
+  start_time: z.string({
     required_error: "A start time is required.",
   }),
-  end_time: z.date({
+  end_time: z.string({
     required_error: "An end time is required.",
   }),
   location: z.string({
     required_error: "A location is required.",
+  }).min(1, {
+    message: "Location is required"
+  }).max(60, {
+    message: "Location must not be longer than 60 characters."
   }),
 })
 
@@ -48,21 +53,27 @@ type AccountFormValues = z.infer<typeof accountFormSchema>
 
 // This can come from your database or API.
 const defaultValues: Partial<AccountFormValues> = {
-  // name: "Your name",
   goal: "",
   itinerary_date: new Date(Date.now()),
-  start_time: new Date(Date.now()),
-  end_time: new Date(Date.now()),
+  start_time: format(new Date(Date.now()), "HH:mm"),
+  end_time: "03:31",
   location: "",
 }
 
 export function CreateItineraryForm() {
+  const {toast} = useToast()
   const form = useForm<AccountFormValues>({
     resolver: zodResolver(accountFormSchema),
     defaultValues,
   })
 
   function onSubmit(data: AccountFormValues) {
+    console.log(data)
+    toast({
+      title: "You submitted the following values:",
+      description: "This is a description",
+    })
+    console.log("Toasting")
     toast({
       title: "You submitted the following values:",
       description: (
@@ -75,16 +86,20 @@ export function CreateItineraryForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-wrap space-y-8">
         <FormField
           control={form.control}
           name="goal"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Plan Goal</FormLabel>
+            <FormItem className="w-full px-4">
+              <FormLabel className="flex flex-row items-center space-x-10">
+                  <IconTargetArrow className="mr-1" />
+                  Plan Goal
+                </FormLabel>
               <FormControl>
-                <Input
+                <Textarea
                   placeholder="e.g an exploratory adventure with 2 friends"
+                  className="resize-none"
                   {...field}
                 />
               </FormControl>
@@ -95,28 +110,28 @@ export function CreateItineraryForm() {
             </FormItem>
           )}
         />
-        <div className="inline-grid w-full grid-cols-2">
           <FormField
             control={form.control}
             name="location"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
+              <FormItem className="flex w-full flex-col px-4 sm:w-1/2">
                 <FormLabel className="flex flex-row items-center space-x-10">
-                  <IconMapPinFilled className="h-4 w-4" />
+                  <IconCurrentLocation className="mr-1" />
                   Location
                 </FormLabel>
                 <FormControl>
                   <Input
                     type="text"
                     className={cn(
-                      "w-[240px] pl-3 text-left font-normal",
+                      "pl-3 text-left font-normal",
                       !field.value && "text-muted-foreground"
                     )}
                     placeholder="e.g. Singapore"
-                  ></Input>
+                    {...field}
+                  />
                 </FormControl>
                 <FormDescription>
-                  This is the starting point for your itinerary.
+                  The starting point for your itinerary.
                 </FormDescription>
                 <FormMessage />
               </FormItem>
@@ -127,15 +142,18 @@ export function CreateItineraryForm() {
             control={form.control}
             name="itinerary_date"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>Itinerary Date</FormLabel>
+              <FormItem className="flex w-full flex-col px-4 sm:w-1/2">
+                <FormLabel className="flex flex-row items-center space-x-10">
+                  <IconCalendarEvent className="mr-1" />
+                    Itinerary Date
+                </FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
                         variant="outline"
                         className={cn(
-                          "w-[240px] pl-3 text-left font-normal",
+                          "pl-3 text-left font-normal",
                           !field.value && "text-muted-foreground"
                         )}
                       >
@@ -161,31 +179,33 @@ export function CreateItineraryForm() {
                   </PopoverContent>
                 </Popover>
                 <FormDescription>
-                  The itinerary date is used to find timely activities.
+                  Used to find timely activities.
                 </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
           />
-        </div>
-        <div className="inline-grid w-full grid-cols-2">
           <FormField
             control={form.control}
             name="start_time"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>Start Time</FormLabel>
+              <FormItem className="flex w-full flex-col px-4 sm:w-1/2">
+                <FormLabel className="flex flex-row items-center space-x-10">
+                  <IconHourglassHigh className="mr-1" />
+                    Start Time
+                </FormLabel>
                 <FormControl>
                   <Input
                     type="time"
                     className={cn(
-                      "w-[240px] pl-3 text-left font-normal",
+                      "pl-3 text-left font-normal",
                       !field.value && "text-muted-foreground"
                     )}
+                    {...field}
                   />
                 </FormControl>
                 <FormDescription>
-                  The start time is used to find timely activities.
+                  Used to find timely activities.
                 </FormDescription>
                 <FormMessage />
               </FormItem>
@@ -196,27 +216,33 @@ export function CreateItineraryForm() {
             control={form.control}
             name="end_time"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>End Time</FormLabel>
+              <FormItem className="flex w-full flex-col px-4 sm:w-1/2">
+                <FormLabel className="flex flex-row items-center space-x-10">
+                  <IconHourglassLow className="mr-1" />
+                    End Time
+                </FormLabel>
                 <FormControl>
                   <Input
                     type="time"
                     className={cn(
-                      "w-[240px] pl-3 text-left font-normal",
+                      "pl-3 text-left font-normal",
                       !field.value && "text-muted-foreground"
                     )}
+                    {...field}
                   />
                 </FormControl>
                 <FormDescription>
-                  The end time is used to find timely activities.
+                  Used to find timely activities.
                 </FormDescription>
-                <FormMessage />
+                <FormMessage/>
               </FormItem>
             )}
           />
-        </div>
-
-        <Button type="submit">Generate a Plan</Button>
+        
+        <Button type="submit" className="mx-4 pr-1.5">
+          Create an Itinerary 
+          <IconChevronRight/>
+        </Button>
       </form>
     </Form>
   )

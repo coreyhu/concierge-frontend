@@ -3,11 +3,11 @@ export type SiteConfig = typeof siteConfig
 export const siteConfig = {
   name: "Concierge",
   description:
-    "Beautifully designed components built with Radix UI and Tailwind CSS.",
+    "Beautifully designed. Built for scale.",
   mainNav: [
     {
-      title: "Home",
-      href: "/",
+      title: "Create a Plan",
+      href: "/itinerary/create",
     },
   ],
   links: {

@@ -2,10 +2,8 @@ interface AuthLayoutProps {
   children: React.ReactNode
 }
 
-export default function AuthPage({ children }: AuthLayoutProps) {
-  return (
-    <div className="mt-6 flex h-[80vh] flex-row content-center justify-center">
-      {children}
-    </div>
-  )
+export default function AuthLayout({ children }: AuthLayoutProps) {
+  return <section className="container grid items-center gap-6 pb-8 pt-6 md:py-10">
+    {children}
+  </section>
 }

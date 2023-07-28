@@ -25,6 +25,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { useToast } from "@/components/ui/use-toast"
+import { ToastAction } from "@/components/ui/toast"
 import { IconCalendar, IconTargetArrow, IconCalendarEvent, IconHourglassHigh, IconHourglassLow, IconCurrentLocation, IconChevronRight } from "@tabler/icons-react"
 
 const accountFormSchema = z.object({
@@ -239,7 +240,16 @@ export function CreateItineraryForm() {
             )}
           />
         
-        <Button type="submit" className="mx-4 pr-1.5">
+        <Button type="submit" onClick={() => {
+            toast({
+              title: "Scheduled: Catch up ",
+              description: "Friday, February 10, 2023 at 5:57 PM",
+              action: (
+                <ToastAction altText="Goto schedule to undo">Undo</ToastAction>
+              ),
+            })
+          }}
+        className="mx-4 pr-1.5">
           Create an Itinerary 
           <IconChevronRight/>
         </Button>

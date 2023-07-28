@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import Image from "next/image"
 
 import { Separator } from "@/components/ui/separator"
-// import { SidebarNav } from "@/app/examples/forms/components/sidebar-nav"
+import { SidebarNav } from "@/components/sidebar-nav"
 
 export const metadata: Metadata = {
   title: "Forms",
@@ -11,24 +11,20 @@ export const metadata: Metadata = {
 
 const sidebarNavItems = [
   {
-    title: "Profile",
-    href: "/examples/forms",
+    title: "Create",
+    href: "/itinerary/create",
   },
   {
-    title: "Account",
-    href: "/examples/forms/account",
+    title: "Find Activities",
+    href: "/itinerary/find",
   },
   {
-    title: "Appearance",
-    href: "/examples/forms/appearance",
+    title: "Feedback",
+    href: "/itinerary/feedback",
   },
   {
-    title: "Notifications",
-    href: "/examples/forms/notifications",
-  },
-  {
-    title: "Display",
-    href: "/examples/forms/display",
+    title: "View",
+    href: "/itinerary/view",
   },
 ]
 
@@ -47,9 +43,9 @@ export default function ItineraryLayout({ children }: ItineraryLayoutProps) {
       </div>
       <Separator />
       <div className="flex flex-col space-y-8 lg:flex-row lg:space-x-12 lg:space-y-0">
-        {/* <aside className="mx-4 lg:w-1/5"> */}
-          {/* <SidebarNav items={sidebarNavItems} /> */}
-        {/* </aside> */}
+        <aside className="mx-4 lg:w-1/5">
+          <SidebarNav items={sidebarNavItems} />
+        </aside>
         <div className="flex-1 lg:max-w-2xl">
           {children}
         </div>

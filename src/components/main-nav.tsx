@@ -31,7 +31,7 @@ export function MainNav({ items }: MainNavProps) {
                     item.disabled && "cursor-not-allowed opacity-80"
                   )}
                 >
-                  <Button variant="ghost">
+                  <Button variant="ghost" className="hidden sm:block">
                     {item.title}
                   </Button>
                 </Link>

@@ -14,7 +14,7 @@ import { IconBrandGithubFilled, IconBrandGoogle } from "@tabler/icons-react"
 
 function LoginCard() {
   return (
-    <Card className="m-auto w-1/4">
+    <Card className="m-auto w-4/5 lg:w-2/5">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">Log In</CardTitle>
         <CardDescription>
@@ -28,7 +28,7 @@ function LoginCard() {
             Github
           </Button>
           <Button variant="outline">
-            <IconBrandGoogle className="mr-2 h-4 w-4" />
+            <IconBrandGoogle strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="mr-2 h-4 w-4" />
             Google
           </Button>
         </div>

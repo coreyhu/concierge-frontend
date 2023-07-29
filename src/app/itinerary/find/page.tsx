@@ -1,6 +1,6 @@
 import { Separator } from "@/components/ui/separator"
-import { CreateItineraryForm } from "@/app/itinerary/create/create-itinerary-form"
 import { IconMapPin } from "@tabler/icons-react"
+import { FindActivityForm } from "@/app/itinerary/find/find-activities-form"
 
 export default function CreateItineraryPage() {
     return (
@@ -8,14 +8,14 @@ export default function CreateItineraryPage() {
             <div>
                 <div className="align-items-center mb-1 flex">
                     <IconMapPin width="27" height="27" className="mr-1 inline"/>
-                    <h3 className="inline text-lg font-medium">Create an Itinerary</h3>
+                    <h3 className="inline text-lg font-medium">Find Activities</h3>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                    Tell us a little bit about your availability
+                    Find activities matching your plan
                 </p>
             </div>
             <Separator />
-            <CreateItineraryForm />
+            <FindActivityForm />
         </div>
     )
 }

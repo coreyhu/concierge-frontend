@@ -28,7 +28,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { ToastAction } from "@/components/ui/toast"
 import { IconCalendar, IconTargetArrow, IconCalendarEvent, IconHourglassHigh, IconHourglassLow, IconCurrentLocation, IconChevronRight } from "@tabler/icons-react"
 
-const accountFormSchema = z.object({
+const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
     message: "The plan goal must not be longer than 30 characters.",
   }),
@@ -50,10 +50,10 @@ const accountFormSchema = z.object({
   }),
 })
 
-type AccountFormValues = z.infer<typeof accountFormSchema>
+type CreateItineraryFormValues = z.infer<typeof createItineraryFormSchema>
 
 // This can come from your database or API.
-const defaultValues: Partial<AccountFormValues> = {
+const defaultValues: Partial<CreateItineraryFormValues> = {
   goal: "",
   itinerary_date: new Date(Date.now()),
   start_time: format(new Date(Date.now()), "HH:mm"),
@@ -63,12 +63,12 @@ const defaultValues: Partial<AccountFormValues> = {
 
 export function CreateItineraryForm() {
   const {toast} = useToast()
-  const form = useForm<AccountFormValues>({
-    resolver: zodResolver(accountFormSchema),
+  const form = useForm<CreateItineraryFormValues>({
+    resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
 
-  function onSubmit(data: AccountFormValues) {
+  function onSubmit(data: CreateItineraryFormValues) {
     console.log(data)
     toast({
       title: "You submitted the following values:",

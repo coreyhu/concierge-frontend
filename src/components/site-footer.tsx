@@ -50,7 +50,7 @@ function SiteFooter() {
         <Separator className="mx-auto my-4" />
         <div className="block text-center text-sm text-gray-500 dark:text-gray-400 md:text-left">
           © 2023{" "}
-          <Link href="https://flowbite.com/" className="hover:underline">
+          <Link href="/" className="hover:underline">
             {siteConfig.name}
           </Link>
           . All Rights Reserved.

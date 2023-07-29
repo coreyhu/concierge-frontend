@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { IconBrandEnvato } from "@tabler/icons-react"
 
-interface MainNavProps {
+type MainNavProps = {
   items?: NavItem[]
 }
 

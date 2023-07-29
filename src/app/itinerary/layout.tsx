@@ -28,7 +28,7 @@ const sidebarNavItems = [
   },
 ]
 
-interface ItineraryLayoutProps {
+type ItineraryLayoutProps = {
   children: React.ReactNode
 }
 

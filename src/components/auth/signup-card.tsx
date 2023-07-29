@@ -10,27 +10,21 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { IconBrandGithubFilled, IconBrandGoogle } from "@tabler/icons-react"
+import { GithubSignInButton, GoogleSignInButton } from "@/components/auth/oauth-signin-buttons";
 
-function LoginCard() {
+function SignupCard() {
   return (
-    <Card className="m-auto w-4/5 lg:w-2/5">
+    <Card className="m-auto w-4/5 xl:w-2/5">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Log In</CardTitle>
+        <CardTitle className="text-2xl">Sign Up</CardTitle>
         <CardDescription>
-          Log in to your existing Concierge account with your email and password
+          Enter your email and password to create a new account
         </CardDescription>
       </CardHeader>
       <CardContent className="grid w-full gap-4">
-        <div className="grid grid-cols-2 gap-6">
-          <Button variant="outline">
-            <IconBrandGithubFilled className="mr-2 h-4 w-4" />
-            Github
-          </Button>
-          <Button variant="outline">
-            <IconBrandGoogle strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="mr-2 h-4 w-4" />
-            Google
-          </Button>
+        <div className="grid grid-cols-1 justify-stretch gap-x-6 gap-y-2 md:grid-cols-2">
+          <GithubSignInButton/> 
+          <GoogleSignInButton/> 
         </div>
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -38,7 +32,7 @@ function LoginCard() {
           </div>
           <div className="relative flex justify-center text-xs uppercase">
             <span className="bg-background px-2 text-muted-foreground">
-              Or continue with
+              Or create an account with
             </span>
           </div>
         </div>
@@ -51,18 +45,18 @@ function LoginCard() {
           <Input id="password" type="password" />
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col content-stretch space-y-2">
-        <Link href="/signup" className="w-full ">
-          <Button className="w-full">Login</Button>
+      <CardFooter className="stretch flex flex-col content-stretch space-y-2">
+        <Link href="/login" className="w-full">
+          <Button className="w-full">Create Account</Button>
         </Link>
-        <Link href="/signup" className="w-full" prefetch>
+
+        <Link href="/login" className="w-full" prefetch>
           <Button variant="secondary" className="w-full">
-            Create an Account
+            Login to an Existing Account
           </Button>
         </Link>
       </CardFooter>
-    </Card >
+    </Card>
   )
 }
-
-export { LoginCard }
+export { SignupCard }

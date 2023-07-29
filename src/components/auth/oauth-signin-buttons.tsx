@@ -9,18 +9,12 @@ type GithubSigninButtonProps = {
     buttonProps?: React.ComponentProps<typeof Button>,
     iconProps?: React.ComponentProps<typeof IconBrandGithubFilled>
 }
-
-const defaultProps = {
-  buttonProps: {variant: "outline"},
-  iconProps: {className: "mr-2 h-4 w-4"}
-}
-
-const githubDefaultProps = {
-    ...defaultProps,
-    buttonText: "Sign in with Github"
-  };
   
-const GithubSignInButton = ({ buttonText, buttonProps, iconProps }: GithubSigninButtonProps) => {
+const GithubSignInButton = ({ 
+  buttonText = "Sign in with Github", 
+  buttonProps = {variant: "outline"}, 
+  iconProps = {className: "mr-2 h-4 w-4"}
+}: GithubSigninButtonProps) => {
     return <Button 
       {...buttonProps}
       onClick={() => signIn("github")}
@@ -29,8 +23,6 @@ const GithubSignInButton = ({ buttonText, buttonProps, iconProps }: GithubSignin
       {buttonText}
     </Button>
 }
-GithubSignInButton.defaultProps = githubDefaultProps;
-
 
 type GoogleSigninButtonProps = {
   buttonText?: string,
@@ -38,12 +30,11 @@ type GoogleSigninButtonProps = {
   iconProps?: React.ComponentProps<typeof IconBrandGoogle>
 }
 
-const googleDefaultProps = {
-  ...defaultProps,
-  buttonText: "Sign in with Google"
-};
-
-const GoogleSignInButton = ({ buttonText, buttonProps, iconProps }: GoogleSigninButtonProps) => {
+const GoogleSignInButton = ({
+  buttonText = "Sign in with Google", 
+  buttonProps = {variant: "outline"}, 
+  iconProps = {className: "mr-2 h-4 w-4"}
+}: GoogleSigninButtonProps) => {
   return <Button 
     {...buttonProps}
     onClick={() => signIn("google")}
@@ -52,6 +43,5 @@ const GoogleSignInButton = ({ buttonText, buttonProps, iconProps }: GoogleSignin
     {buttonText}
   </Button>
 }
-GoogleSignInButton.defaultProps = googleDefaultProps;
 
 export { GithubSignInButton, GoogleSignInButton }

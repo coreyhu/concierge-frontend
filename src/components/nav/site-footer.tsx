@@ -1,9 +1,8 @@
-import Link from "next/link"
+import Link from 'next/link'
 
-
-import { Separator } from "@/components/ui/separator"
-import { siteConfig } from "@/config/site"
-import { IconBrandEnvato } from "@tabler/icons-react"
+import { Separator } from '@/components/ui/separator'
+import { siteConfig } from '@/config/site'
+import { IconBrandEnvato } from '@tabler/icons-react'
 
 function SiteFooter() {
   return (
@@ -42,7 +41,7 @@ function SiteFooter() {
         </div>
         <Separator className="mx-auto my-4" />
         <div className="block text-center text-sm text-gray-500 dark:text-gray-400 md:text-left">
-          © 2023{" "}
+          © 2023{' '}
           <Link href="/" className="hover:underline">
             {siteConfig.name}
           </Link>

@@ -1,29 +1,29 @@
-import { type Metadata } from "next"
+import { type Metadata } from 'next'
 
-import { Separator } from "@/components/ui/separator"
-import { SidebarNav } from "@/components/sidebar"
+import { Separator } from '@/components/ui/separator'
+import { SidebarNav } from '@/components/sidebar'
 
 export const metadata: Metadata = {
-  title: "Forms",
-  description: "Advanced form example using react-hook-form and Zod.",
+  title: 'Forms',
+  description: 'Advanced form example using react-hook-form and Zod.',
 }
 
 const sidebarNavItems = [
   {
-    title: "Create",
-    href: "/itinerary/create",
+    title: 'Create',
+    href: '/itinerary/create',
   },
   {
-    title: "Find Activities",
-    href: "/itinerary/find",
+    title: 'Find Activities',
+    href: '/itinerary/find',
   },
   {
-    title: "Feedback",
-    href: "/itinerary/feedback",
+    title: 'Feedback',
+    href: '/itinerary/feedback',
   },
   {
-    title: "View",
-    href: "/itinerary/view",
+    title: 'View',
+    href: '/itinerary/view',
   },
 ]
 
@@ -45,9 +45,7 @@ export default function ItineraryLayout({ children }: ItineraryLayoutProps) {
         <aside className="lg:mx-4 lg:w-1/5">
           <SidebarNav items={sidebarNavItems} />
         </aside>
-        <div className="flex-1 lg:max-w-2xl">
-          {children}
-        </div>
+        <div className="flex-1 lg:max-w-2xl">{children}</div>
       </div>
     </div>
   )

@@ -1,10 +1,7 @@
-
 interface ActivityDetails {
-    s: string
+  s: string
 }
 
 export default function ActivityCard() {
-    return <div>
-    </div>
-
+  return <div></div>
 }

@@ -1,7 +1,7 @@
-"use client";
+'use client'
 
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -9,28 +9,35 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { GithubSignInButton, GoogleSignInButton } from "@/components/auth/oauth-signin-buttons";
+} from '@/components/ui/card'
+import {
+  GithubSignInButton,
+  GoogleSignInButton,
+} from '@/components/auth/oauth-signin-buttons'
 
 interface AuthCardProps {
-    cardTitle: string,
-    cardDescription: string,
-    formContent: React.ReactNode,
-    ctaText: string
+  cardTitle: string
+  cardDescription: string
+  formContent: React.ReactNode
+  ctaText: string
 }
 
-function AuthCard({ cardTitle, cardDescription, formContent, ctaText }: AuthCardProps) { 
-    return <Card className="m-auto w-4/5 xl:w-2/5">
+function AuthCard({
+  cardTitle,
+  cardDescription,
+  formContent,
+  ctaText,
+}: AuthCardProps) {
+  return (
+    <Card className="m-auto w-4/5 xl:w-2/5">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">{cardTitle}</CardTitle>
-        <CardDescription>
-          {cardDescription}
-        </CardDescription>
+        <CardDescription>{cardDescription}</CardDescription>
       </CardHeader>
       <CardContent className="grid w-full gap-4">
         <div className="grid grid-cols-1 space-y-2 md:grid-cols-2 md:space-x-2 md:space-y-0">
-          <GithubSignInButton/> 
-          <GoogleSignInButton/> 
+          <GithubSignInButton />
+          <GoogleSignInButton />
         </div>
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -54,7 +61,8 @@ function AuthCard({ cardTitle, cardDescription, formContent, ctaText }: AuthCard
           </Button>
         </Link>
       </CardFooter>
-    </Card >
+    </Card>
+  )
 }
 
 export { AuthCard }

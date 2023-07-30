@@ -4,6 +4,7 @@ import type { AuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import GithubProvider from "next-auth/providers/github"
 import GoogleProvider from "next-auth/providers/google"
+import AppleProvider from "next-auth/providers/apple";
 
 
 export const authOptions: AuthOptions = {
@@ -13,9 +14,13 @@ export const authOptions: AuthOptions = {
         clientSecret: process.env.GITHUB_SECRET || "",
     }),
     GoogleProvider({
-        clientId: process.env.GITHUB_ID || "",
-        clientSecret: process.env.GITHUB_SECRET || "",
+        clientId: process.env.GOOGLE_CLIENT_ID || "",
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
     }),
+    // AppleProvider({
+    //   clientId: process.env.APPLE_ID,
+    //   clientSecret: process.env.APPLE_SECRET
+    // }),  
     // CredentialsProvider({
     //   name: 'Credentials',
     //   credentials: {
@@ -36,7 +41,7 @@ export const authOptions: AuthOptions = {
     //   }
     // })
   ],
-  session: { strategy: "jwt" }
+  session: { strategy: "jwt" },
 }
 
 const handler = NextAuth(authOptions)

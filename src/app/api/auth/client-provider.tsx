@@ -7,7 +7,7 @@ export default function AuthSessionProvider ({
   session
 }: {
   children: React.ReactNode
-  session: any
+  session: Session
 }): React.ReactNode {
   return <SessionProvider session={session}>
     {children}

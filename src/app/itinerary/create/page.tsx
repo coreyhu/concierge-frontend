@@ -6,7 +6,7 @@ export default function CreateItineraryPage() {
     return (
         <div className="space-y-6">
             <div>
-                <div className="align-items-center mb-1 flex">
+                <div className="mb-1 flex">
                     <IconMapPin width="27" height="27" className="mr-1 inline"/>
                     <h3 className="inline text-lg font-medium">Create an Itinerary</h3>
                 </div>

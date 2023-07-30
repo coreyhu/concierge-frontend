@@ -1,5 +1,5 @@
 import { ConciergeBackendPromiseClient } from "@/protobuf/session_grpc_web_pb";
-import { CreateUserRequest, CreateUserResponse, UserAccountMsg } from "@/protobuf/session_pb";
+import { CreateUserRequest, UserAccountMsg } from "@/protobuf/session_pb";
 import { ENVOY_URL } from "./constants";
 
 

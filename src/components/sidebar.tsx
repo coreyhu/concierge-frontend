@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 type SidebarNavProps = React.HTMLAttributes<HTMLElement> & {
-  items: {
+  items: Array<{
     href: string
     title: string
-  }[]
+  }>
 }
 
 export function SidebarNav({ className, items, ...props }: SidebarNavProps) {

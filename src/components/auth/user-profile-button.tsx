@@ -1,32 +1,23 @@
-import { Button } from "@/components/ui/button"
 
 import {
 Avatar,
 AvatarFallback,
 AvatarImage,
 } from "@/components/ui/avatar"
-import { User } from "next-auth"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
-import Link from "next/link"
-import { signOut } from "next-auth/react"
 import { SignOutButton } from "./signout-button"
 
 
-type UserAvatarProps = {
+interface UserAvatarProps {
     src: string
     alt?: string
     fallback?: string
@@ -44,7 +35,7 @@ function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
     )
 }
   
-type UserProfileButtonProps = {
+interface UserProfileButtonProps {
     name: string,
     profileImageUrl: string,
 }

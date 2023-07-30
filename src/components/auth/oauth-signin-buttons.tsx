@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { signIn } from "next-auth/react"
 import { IconBrandGithubFilled, IconBrandGoogle } from "@tabler/icons-react"
 
-type GithubSigninButtonProps = {
+interface GithubSigninButtonProps {
     buttonText?: string,
     buttonProps?: React.ComponentProps<typeof Button>,
     iconProps?: React.ComponentProps<typeof IconBrandGithubFilled>
@@ -17,14 +17,14 @@ const GithubSignInButton = ({
 }: GithubSigninButtonProps) => {
     return <Button 
       {...buttonProps}
-      onClick={() => signIn("github")}
+      onClick={async () => await signIn("github")}
      >
       <IconBrandGithubFilled {...iconProps} />
       {buttonText}
     </Button>
 }
 
-type GoogleSigninButtonProps = {
+interface GoogleSigninButtonProps {
   buttonText?: string,
   buttonProps?: React.ComponentProps<typeof Button>,
   iconProps?: React.ComponentProps<typeof IconBrandGoogle>
@@ -37,7 +37,7 @@ const GoogleSignInButton = ({
 }: GoogleSigninButtonProps) => {
   return <Button 
     {...buttonProps}
-    onClick={() => signIn("google")}
+    onClick={async () => await signIn("google")}
    >
     <IconBrandGoogle strokeWidth={3} strokeLinecap="square" strokeLinejoin="miter" {...iconProps} />
     {buttonText}

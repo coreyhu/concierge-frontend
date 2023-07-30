@@ -87,7 +87,7 @@ export function CreateItineraryForm() {
           name="goal"
           render={({ field }) => (
             <FormItem className="w-full px-4">
-              <FormLabel className="flex flex-row items-center space-x-10">
+                <FormLabel className="flex flex-row items-center space-x-10">
                   <IconTargetArrow className="mr-1" />
                   Plan Goal
                 </FormLabel>

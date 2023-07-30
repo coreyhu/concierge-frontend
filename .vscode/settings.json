@@ -1,21 +1,7 @@
 {
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "editor.formatOnSave": true,
-  "eslint.format.enable": true,
-  "prettier.enable": true,
-  "[javascript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
   },
-  "eslint.lintTask.enable": true,
-  "eslint.run": "onSave",
-  "eslint.workingDirectories": [],
-  "prettier.configPath": ".prettierrc",
-  "prettier.documentSelectors": [
-    "src/**/*.tsx",
-    "src/**/*.ts",
-    "src/**/*.js",
-    "src/**/*.jsx"
-  ],
-  "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  "editor.formatOnSave": true, // Tell VSCode to format files on save
+  "editor.defaultFormatter": "esbenp.prettier-vscode" // Tell VSCode to use Prettier as its default formatter
 }

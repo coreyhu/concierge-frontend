@@ -1,9 +1,8 @@
-export type SiteConfig = typeof siteConfig
+export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "Concierge",
-  description:
-    "Beautifully designed. Built for scale.",
+  description: "Beautifully designed. Built for scale.",
   mainNav: [
     {
       title: "Create a Plan",
@@ -15,4 +14,4 @@ export const siteConfig = {
     signup: "/signup",
     createItinerary: "/itinerary/create",
   },
-}
+};

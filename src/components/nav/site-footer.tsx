@@ -1,13 +1,6 @@
 import Link from "next/link"
-import Image from "next/image"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+
+
 import { Separator } from "@/components/ui/separator"
 import { siteConfig } from "@/config/site"
 import { IconBrandEnvato } from "@tabler/icons-react"

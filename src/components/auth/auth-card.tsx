@@ -10,11 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { GithubSignInButton, GoogleSignInButton } from "@/components/auth/oauth-signin-buttons";
 
-type AuthCardProps = {
+interface AuthCardProps {
     cardTitle: string,
     cardDescription: string,
     formContent: React.ReactNode,

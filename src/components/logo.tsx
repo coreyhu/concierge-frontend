@@ -1,7 +1,7 @@
 import { IconBrandEnvato } from '@tabler/icons-react'
 
 
-type LogoProps = {
+interface LogoProps {
     hw: number
 }
 

@@ -69,12 +69,6 @@ export function FindActivityForm() {
   })
 
   function onSubmit(data: FindActivityFormValues) {
-    console.log(data)
-    toast({
-      title: "You submitted the following values:",
-      description: "This is a description",
-    })
-    console.log("Toasting")
     toast({
       title: "You submitted the following values:",
       description: (

@@ -1,7 +1,11 @@
+import { ActivityBlockMsg } from '@/protobuf/session_pb'
+ActivityBlockMsg.start
+
 interface ActivityDetails {
-  s: string
+  activityBlock: ActivityBlockMsg
 }
 
-export default function ActivityCard() {
+export default function ActivityCard({ activityBlock }: ActivityDetails) {
+  activityBlock.getEnd()
   return <div></div>
 }

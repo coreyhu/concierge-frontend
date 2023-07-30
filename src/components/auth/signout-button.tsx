@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 function SignOutButton() {
   return (
-    <span onClick={() => signOut()} className="text-red-500">
+    <span onClick={() => signOut()} className="h-full w-full cursor-pointer text-red-500">
         Sign Out
     </span>
   )

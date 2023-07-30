@@ -35,7 +35,7 @@ type UserAvatarProps = {
 function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
     const fallbackComponent = fallback || <Skeleton className="h-full w-full"/>
     return (
-        <Avatar className="rounded-lg">
+        <Avatar className="h-9 w-9 cursor-pointer rounded-lg transition-all duration-100 hover:border-2 hover:border-slate-500">
             <AvatarImage src={src} alt={alt} />
             <AvatarFallback>
                 {fallbackComponent}
@@ -64,7 +64,7 @@ async function UserProfileButton({name, profileImageUrl}: UserProfileButtonProps
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-            <UserAvatar src={userImage} alt={altText} fallback={fallbackText} />
+                <UserAvatar src={userImage} alt={altText} fallback={fallbackText} />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end">
             <DropdownMenuLabel>Hi, {name}</DropdownMenuLabel>

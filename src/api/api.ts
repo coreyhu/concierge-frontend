@@ -22,7 +22,7 @@ const createUser = async (
 
   const client = new ConciergeBackendClient(ENVOY_URL)
   const response = await client.createUser(request, {})
-  return response
+  return response.toObject()
 }
 
 const createItinerary = async (
@@ -45,7 +45,7 @@ const createItinerary = async (
 
   const client = new ConciergeBackendClient(ENVOY_URL)
   const response = await client.createUser(request, {})
-  return response
+  return response.toObject()
 }
 
 export { createUser, createItinerary }

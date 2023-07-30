@@ -4,5 +4,18 @@
   "editor.formatOnSave": true,
   "eslint.format.enable": true,
   "prettier.enable": true,
-  "[javascript]": { "editor.defaultFormatter": "dbaeumer.vscode-eslint" }
+  "[javascript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "eslint.lintTask.enable": true,
+  "eslint.run": "onSave",
+  "eslint.workingDirectories": [],
+  "prettier.configPath": ".prettierrc",
+  "prettier.documentSelectors": [
+    "src/**/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.js",
+    "src/**/*.jsx"
+  ],
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint"
 }

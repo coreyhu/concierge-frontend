@@ -13,128 +13,128 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import * as grpcWeb from "grpc-web";
+import * as grpcWeb from 'grpc-web'
 
-import * as protobuf_session_pb from "../protobuf/session_pb";
+import * as protobuf_session_pb from '../protobuf/session_pb'
 
 export class ConciergeBackendClient {
-  client_: grpcWeb.AbstractClientBase;
-  hostname_: string;
-  credentials_: null | { [index: string]: string };
-  options_: null | { [index: string]: any };
+  client_: grpcWeb.AbstractClientBase
+  hostname_: string
+  credentials_: null | { [index: string]: string }
+  options_: null | { [index: string]: any }
 
   constructor(
     hostname: string,
     credentials?: null | { [index: string]: string },
-    options?: null | { [index: string]: any },
+    options?: null | { [index: string]: any }
   ) {
-    if (!options) options = {};
-    if (!credentials) credentials = {};
-    options["format"] = "text";
+    if (!options) options = {}
+    if (!credentials) credentials = {}
+    options['format'] = 'text'
 
-    this.client_ = new grpcWeb.GrpcWebClientBase(options);
-    this.hostname_ = hostname.replace(/\/+$/, "");
-    this.credentials_ = credentials;
-    this.options_ = options;
+    this.client_ = new grpcWeb.GrpcWebClientBase(options)
+    this.hostname_ = hostname.replace(/\/+$/, '')
+    this.credentials_ = credentials
+    this.options_ = options
   }
 
   methodDescriptorCreateUser = new grpcWeb.MethodDescriptor(
-    "/ConciergeBackend/CreateUser",
+    '/ConciergeBackend/CreateUser',
     grpcWeb.MethodType.UNARY,
     protobuf_session_pb.CreateUserRequest,
     protobuf_session_pb.CreateUserResponse,
     (request: protobuf_session_pb.CreateUserRequest) => {
-      return request.serializeBinary();
+      return request.serializeBinary()
     },
-    protobuf_session_pb.CreateUserResponse.deserializeBinary,
-  );
+    protobuf_session_pb.CreateUserResponse.deserializeBinary
+  )
 
   createUser(
     request: protobuf_session_pb.CreateUserRequest,
-    metadata: grpcWeb.Metadata | null,
-  ): Promise<protobuf_session_pb.CreateUserResponse>;
+    metadata: grpcWeb.Metadata | null
+  ): Promise<protobuf_session_pb.CreateUserResponse>
 
   createUser(
     request: protobuf_session_pb.CreateUserRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.CreateUserResponse,
-    ) => void,
-  ): grpcWeb.ClientReadableStream<protobuf_session_pb.CreateUserResponse>;
+      response: protobuf_session_pb.CreateUserResponse
+    ) => void
+  ): grpcWeb.ClientReadableStream<protobuf_session_pb.CreateUserResponse>
 
   createUser(
     request: protobuf_session_pb.CreateUserRequest,
     metadata: grpcWeb.Metadata | null,
     callback?: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.CreateUserResponse,
-    ) => void,
+      response: protobuf_session_pb.CreateUserResponse
+    ) => void
   ) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
-        this.hostname_ + "/ConciergeBackend/CreateUser",
+        this.hostname_ + '/ConciergeBackend/CreateUser',
         request,
         metadata || {},
         this.methodDescriptorCreateUser,
-        callback,
-      );
+        callback
+      )
     }
     return this.client_.unaryCall(
-      this.hostname_ + "/ConciergeBackend/CreateUser",
+      this.hostname_ + '/ConciergeBackend/CreateUser',
       request,
       metadata || {},
-      this.methodDescriptorCreateUser,
-    );
+      this.methodDescriptorCreateUser
+    )
   }
 
   methodDescriptorGetPlan = new grpcWeb.MethodDescriptor(
-    "/ConciergeBackend/GetPlan",
+    '/ConciergeBackend/GetPlan',
     grpcWeb.MethodType.UNARY,
     protobuf_session_pb.PlanRequest,
     protobuf_session_pb.PlanResponse,
     (request: protobuf_session_pb.PlanRequest) => {
-      return request.serializeBinary();
+      return request.serializeBinary()
     },
-    protobuf_session_pb.PlanResponse.deserializeBinary,
-  );
+    protobuf_session_pb.PlanResponse.deserializeBinary
+  )
 
   getPlan(
     request: protobuf_session_pb.PlanRequest,
-    metadata: grpcWeb.Metadata | null,
-  ): Promise<protobuf_session_pb.PlanResponse>;
+    metadata: grpcWeb.Metadata | null
+  ): Promise<protobuf_session_pb.PlanResponse>
 
   getPlan(
     request: protobuf_session_pb.PlanRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.PlanResponse,
-    ) => void,
-  ): grpcWeb.ClientReadableStream<protobuf_session_pb.PlanResponse>;
+      response: protobuf_session_pb.PlanResponse
+    ) => void
+  ): grpcWeb.ClientReadableStream<protobuf_session_pb.PlanResponse>
 
   getPlan(
     request: protobuf_session_pb.PlanRequest,
     metadata: grpcWeb.Metadata | null,
     callback?: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.PlanResponse,
-    ) => void,
+      response: protobuf_session_pb.PlanResponse
+    ) => void
   ) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
-        this.hostname_ + "/ConciergeBackend/GetPlan",
+        this.hostname_ + '/ConciergeBackend/GetPlan',
         request,
         metadata || {},
         this.methodDescriptorGetPlan,
-        callback,
-      );
+        callback
+      )
     }
     return this.client_.unaryCall(
-      this.hostname_ + "/ConciergeBackend/GetPlan",
+      this.hostname_ + '/ConciergeBackend/GetPlan',
       request,
       metadata || {},
-      this.methodDescriptorGetPlan,
-    );
+      this.methodDescriptorGetPlan
+    )
   }
 }

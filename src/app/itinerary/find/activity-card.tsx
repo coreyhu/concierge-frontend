@@ -5,7 +5,6 @@ interface ActivityDetails {
 
 export default function ActivityCard() {
     return <div>
-        <></>
     </div>
 
 }

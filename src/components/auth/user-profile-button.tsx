@@ -20,8 +20,12 @@ interface UserAvatarProps {
 function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
   const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
   return (
-    <Avatar className="h-9 w-9 cursor-pointer rounded-lg transition-all duration-100 hover:border-2 hover:border-slate-500">
-      <AvatarImage src={src} alt={alt} />
+    <Avatar className="h-9 w-9 cursor-pointer rounded-lg transition-shadow duration-100 hover:drop-shadow-md">
+      <AvatarImage
+        className="transition-transform duration-100 hover:scale-105"
+        src={src}
+        alt={alt}
+      />
       <AvatarFallback>{fallbackComponent}</AvatarFallback>
     </Avatar>
   )
@@ -57,7 +61,6 @@ async function UserProfileButton({
         <DropdownMenuGroup>
           <DropdownMenuItem>Profile</DropdownMenuItem>
           <DropdownMenuItem>Settings</DropdownMenuItem>
-          <DropdownMenuItem>Keyboard shortcuts</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>

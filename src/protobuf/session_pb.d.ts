@@ -1,6 +1,6 @@
 import * as jspb from 'google-protobuf'
 
-import type * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'
+import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'
 
 export class ResponseMetadata extends jspb.Message {
   getStatus(): StatusCode
@@ -27,7 +27,7 @@ export class ResponseMetadata extends jspb.Message {
 }
 
 export namespace ResponseMetadata {
-  export interface AsObject {
+  export type AsObject = {
     status: StatusCode
     message: string
   }
@@ -49,8 +49,8 @@ export class UserAccountMsg extends jspb.Message {
   getUsername(): string
   setUsername(value: string): UserAccountMsg
 
-  getInterestsList(): string[]
-  setInterestsList(value: string[]): UserAccountMsg
+  getInterestsList(): Array<string>
+  setInterestsList(value: Array<string>): UserAccountMsg
   clearInterestsList(): UserAccountMsg
   addInterests(value: string, index?: number): UserAccountMsg
 
@@ -72,13 +72,13 @@ export class UserAccountMsg extends jspb.Message {
 }
 
 export namespace UserAccountMsg {
-  export interface AsObject {
+  export type AsObject = {
     firstName: string
     lastName: string
     email: string
     password: string
     username: string
-    interestsList: string[]
+    interestsList: Array<string>
   }
 }
 
@@ -129,7 +129,7 @@ export class ItineraryConfigMsg extends jspb.Message {
 }
 
 export namespace ItineraryConfigMsg {
-  export interface AsObject {
+  export type AsObject = {
     location: string
     creatorId: string
     createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject
@@ -156,8 +156,8 @@ export class ActivityBlockMsg extends jspb.Message {
   getReasoning(): string
   setReasoning(value: string): ActivityBlockMsg
 
-  getSuggestedActivityTypesList(): string[]
-  setSuggestedActivityTypesList(value: string[]): ActivityBlockMsg
+  getSuggestedActivityTypesList(): Array<string>
+  setSuggestedActivityTypesList(value: Array<string>): ActivityBlockMsg
   clearSuggestedActivityTypesList(): ActivityBlockMsg
   addSuggestedActivityTypes(value: string, index?: number): ActivityBlockMsg
 
@@ -182,19 +182,19 @@ export class ActivityBlockMsg extends jspb.Message {
 }
 
 export namespace ActivityBlockMsg {
-  export interface AsObject {
+  export type AsObject = {
     name: string
     start?: google_protobuf_timestamp_pb.Timestamp.AsObject
     end?: google_protobuf_timestamp_pb.Timestamp.AsObject
     reasoning: string
-    suggestedActivityTypesList: string[]
+    suggestedActivityTypesList: Array<string>
     searchQuery: string
   }
 }
 
 export class PlanMsg extends jspb.Message {
-  getActivitiesList(): ActivityBlockMsg[]
-  setActivitiesList(value: ActivityBlockMsg[]): PlanMsg
+  getActivitiesList(): Array<ActivityBlockMsg>
+  setActivitiesList(value: Array<ActivityBlockMsg>): PlanMsg
   clearActivitiesList(): PlanMsg
   addActivities(value?: ActivityBlockMsg, index?: number): ActivityBlockMsg
 
@@ -213,8 +213,8 @@ export class PlanMsg extends jspb.Message {
 }
 
 export namespace PlanMsg {
-  export interface AsObject {
-    activitiesList: ActivityBlockMsg.AsObject[]
+  export type AsObject = {
+    activitiesList: Array<ActivityBlockMsg.AsObject>
   }
 }
 
@@ -264,7 +264,7 @@ export class PlaceMsg extends jspb.Message {
 }
 
 export namespace PlaceMsg {
-  export interface AsObject {
+  export type AsObject = {
     name: string
     address: string
     lat: number
@@ -302,7 +302,7 @@ export class CreateUserRequest extends jspb.Message {
 }
 
 export namespace CreateUserRequest {
-  export interface AsObject {
+  export type AsObject = {
     userDetails?: UserAccountMsg.AsObject
   }
 }
@@ -334,7 +334,7 @@ export class CreateUserResponse extends jspb.Message {
 }
 
 export namespace CreateUserResponse {
-  export interface AsObject {
+  export type AsObject = {
     userId: string
     metadata?: ResponseMetadata.AsObject
   }
@@ -367,7 +367,7 @@ export class PlanRequest extends jspb.Message {
 }
 
 export namespace PlanRequest {
-  export interface AsObject {
+  export type AsObject = {
     userId: string
     itineraryConfig?: ItineraryConfigMsg.AsObject
   }
@@ -402,7 +402,7 @@ export class PlanResponse extends jspb.Message {
 }
 
 export namespace PlanResponse {
-  export interface AsObject {
+  export type AsObject = {
     plan?: PlanMsg.AsObject
     metadata?: ResponseMetadata.AsObject
   }
@@ -441,7 +441,7 @@ export class PlaceRequest extends jspb.Message {
 }
 
 export namespace PlaceRequest {
-  export interface AsObject {
+  export type AsObject = {
     activityBlock?: ActivityBlockMsg.AsObject
     startingLat: number
     startingLng: number
@@ -483,7 +483,7 @@ export class PlaceResponse extends jspb.Message {
 }
 
 export namespace PlaceResponse {
-  export interface AsObject {
+  export type AsObject = {
     place?: PlaceMsg.AsObject
     activity?: ActivityBlockMsg.AsObject
     metadata?: ResponseMetadata.AsObject

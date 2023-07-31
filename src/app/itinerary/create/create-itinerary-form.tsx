@@ -35,6 +35,7 @@ import {
   IconCurrentLocation,
   IconChevronRight,
 } from '@tabler/icons-react'
+import { createItinerary } from '@/api/api'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -52,9 +53,6 @@ const createItineraryFormSchema = z.object({
   location: z
     .string({
       required_error: 'A location is required.',
-    })
-    .min(1, {
-      message: 'Location is required',
     })
     .max(60, {
       message: 'Location must not be longer than 60 characters.',
@@ -80,14 +78,14 @@ export function CreateItineraryForm() {
   })
 
   function onSubmit(data: CreateItineraryFormValues) {
-    toast({
-      title: 'You submitted the following values:',
-      description: (
-        <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    })
+    const resp = createItinerary(
+      data.goal,
+      data.location,
+      new Date(data.start_time),
+      new Date(data.end_time),
+      ''
+    )
+    console.log(resp)
   }
 
   return (

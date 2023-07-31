@@ -81,7 +81,7 @@
   "author": "corey hu <corey@coreyhu.com>",
   "license": "MIT",
   "lint-staged": {
-    "*.{ts,tsx}": "eslint --cache --fix",
-    "*.{ts,tsx,css,md}": "prettier --write"
+    "*.{ts,tsx}": "yarn lint:fix",
+    "*.{ts,tsx,css,md}": "yarn format:write"
   }
 }

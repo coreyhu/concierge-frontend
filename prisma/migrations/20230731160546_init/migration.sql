@@ -15,7 +15,7 @@ CREATE TABLE "itinerary_config" (
 -- CreateTable
 CREATE TABLE "account" (
     "id" TEXT NOT NULL,
-    "password" BYTEA NOT NULL,
+    "password" BYTEA,
     "userId" TEXT NOT NULL,
     "type" TEXT NOT NULL,
     "provider" TEXT NOT NULL,

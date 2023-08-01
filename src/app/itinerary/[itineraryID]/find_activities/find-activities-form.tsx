@@ -17,15 +17,13 @@ const defaultValues: Partial<FindActivityFormValues> = {
   placeSelectionIDs: [],
 }
 
-interface ParamsProps {
-  params: {
-    itineraryID: string
-  }
+interface FindActivityProps {
+  itineraryID: string
 }
 
-export function FindActivityForm({ params }: ParamsProps) {
+export function FindActivityForm({ itineraryID }: FindActivityProps) {
   function getPlanFromItinerary() {
-    params.itineraryID
+    itineraryID
   }
   const form = useForm<FindActivityFormValues>({
     resolver: zodResolver(findActivityFormSchema),

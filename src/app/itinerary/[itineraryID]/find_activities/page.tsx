@@ -1,8 +1,14 @@
 import { Separator } from '@/components/ui/separator'
 import { IconMapPin } from '@tabler/icons-react'
-import { FindActivityForm } from '@/app/itinerary/find/find-activities-form'
+import { FindActivityForm } from '@/app/itinerary/[itineraryID]/find_activities/find-activities-form'
 
-export default function CreateItineraryPage() {
+interface ParamsProps {
+  params: {
+    itineraryID: string
+  }
+}
+
+export default function CreateItineraryPage({ params }: ParamsProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -15,7 +21,7 @@ export default function CreateItineraryPage() {
         </p>
       </div>
       <Separator />
-      <FindActivityForm />
+      <FindActivityForm itineraryID={params.itineraryID} />
     </div>
   )
 }

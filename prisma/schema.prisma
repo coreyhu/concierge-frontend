@@ -23,7 +23,7 @@ model ItineraryConfig {
 
 model Account {
   id                String            @id @default(uuid())
-  password          Bytes
+  password          Bytes?
   userId            String
   type              String
   provider          String

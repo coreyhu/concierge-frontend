@@ -5,7 +5,7 @@ CREATE TABLE "itinerary_config" (
     "start_time" TIMESTAMPTZ(6) NOT NULL,
     "end_time" TIMESTAMPTZ(6) NOT NULL,
     "query" VARCHAR(50) NOT NULL,
-    "account_id" TEXT NOT NULL,
+    "user_id" TEXT NOT NULL,
     "created_at" TIMESTAMPTZ(6) NOT NULL,
     "id" UUID NOT NULL,
 
@@ -15,7 +15,6 @@ CREATE TABLE "itinerary_config" (
 -- CreateTable
 CREATE TABLE "account" (
     "id" TEXT NOT NULL,
-    "password" BYTEA,
     "userId" TEXT NOT NULL,
     "type" TEXT NOT NULL,
     "provider" TEXT NOT NULL,
@@ -50,7 +49,9 @@ CREATE TABLE "user" (
     "last_name" TEXT,
     "email" TEXT,
     "emailVerified" TIMESTAMP(3),
+    "password" BYTEA,
     "image" TEXT,
+    "interests" TEXT[],
 
     CONSTRAINT "user_pkey" PRIMARY KEY ("id")
 );
@@ -78,7 +79,7 @@ CREATE UNIQUE INDEX "verification_token_token_key" ON "verification_token"("toke
 CREATE UNIQUE INDEX "verification_token_identifier_token_key" ON "verification_token"("identifier", "token");
 
 -- AddForeignKey
-ALTER TABLE "itinerary_config" ADD CONSTRAINT "itinerary_config_account_id_fkey" FOREIGN KEY ("account_id") REFERENCES "account"("id") ON DELETE NO ACTION ON UPDATE NO ACTION;
+ALTER TABLE "itinerary_config" ADD CONSTRAINT "itinerary_config_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 -- AddForeignKey
 ALTER TABLE "account" ADD CONSTRAINT "account_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;

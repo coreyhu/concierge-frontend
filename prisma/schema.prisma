@@ -13,30 +13,28 @@ model ItineraryConfig {
   start_time DateTime @db.Timestamptz(6)
   end_time   DateTime @db.Timestamptz(6)
   query      String   @db.VarChar(50)
-  account_id String
+  user_id    String
   created_at DateTime @db.Timestamptz(6)
   id         String   @id @db.Uuid
-  account    Account  @relation(fields: [account_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("itinerary_config")
 }
 
 model Account {
-  id                String            @id @default(uuid())
-  password          Bytes?
+  id                String  @id @default(uuid())
   userId            String
   type              String
   provider          String
   providerAccountId String
   username          String?
-  refresh_token     String?           @db.Text
-  access_token      String?           @db.Text
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String?           @db.Text
+  id_token          String? @db.Text
   session_state     String?
-  itinerary_configs ItineraryConfig[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -55,15 +53,18 @@ model Session {
 }
 
 model User {
-  id            String    @id @default(uuid())
-  name          String?
-  first_name    String?
-  last_name     String?
-  email         String?   @unique
-  emailVerified DateTime?
-  image         String?
-  accounts      Account[]
-  sessions      Session[]
+  id                String            @id @default(uuid())
+  name              String?
+  first_name        String?
+  last_name         String?
+  email             String?           @unique
+  emailVerified     DateTime?
+  password          Bytes?
+  image             String?
+  accounts          Account[]
+  sessions          Session[]
+  interests         String[]
+  itinerary_configs ItineraryConfig[]
 
   @@map("user")
 }

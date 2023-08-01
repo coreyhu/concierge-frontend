@@ -10,7 +10,7 @@ import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { ThemeProvider } from '@/components/theme-provider'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/app/api/auth/[...nextauth]/route'
-import AuthSessionProvider from '@/app/api/auth/client-provider'
+import AuthSessionProvider from '@/app/api/auth/authsession-provider'
 
 export const metadata: Metadata = {
   title: {

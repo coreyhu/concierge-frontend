@@ -1,3 +1,26 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- NanoID Fn
+CREATE OR REPLACE FUNCTION nanoid(size int DEFAULT 21)
+RETURNS text AS $$
+DECLARE
+  id text := '';
+  i int := 0;
+  urlAlphabet char(64) := 'ModuleSymbhasOwnPr-0123456789ABCDEFGHNRVfgctiUvz_KqYTJkLxpZXIjQW';
+  bytes bytea := gen_random_bytes(size);
+  byte int;
+  pos int;
+BEGIN
+  WHILE i < size LOOP
+    byte := get_byte(bytes, i);
+    pos := (byte & 63) + 1; -- + 1 because substr starts at 1 for some reason
+    id := id || substr(urlAlphabet, pos, 1);
+    i = i + 1;
+  END LOOP;
+  RETURN id;
+END
+$$ LANGUAGE PLPGSQL STABLE;
+
 -- CreateTable
 CREATE TABLE "itinerary_config" (
     "lat" DOUBLE PRECISION NOT NULL,
@@ -44,6 +67,7 @@ CREATE TABLE "session" (
 -- CreateTable
 CREATE TABLE "user" (
     "id" TEXT NOT NULL,
+    "username" TEXT NOT NULL,
     "name" TEXT,
     "first_name" TEXT,
     "last_name" TEXT,
@@ -68,6 +92,9 @@ CREATE UNIQUE INDEX "account_provider_providerAccountId_key" ON "account"("provi
 
 -- CreateIndex
 CREATE UNIQUE INDEX "session_sessionToken_key" ON "session"("sessionToken");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "user_username_key" ON "user"("username");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "user_email_key" ON "user"("email");

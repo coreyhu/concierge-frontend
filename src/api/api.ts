@@ -12,7 +12,6 @@ const createItinerary = async (
   creatorId: string
 ) => {
   const itineraryConfig = new ItineraryConfigMsg()
-
   itineraryConfig
     .setCreatedAt(
       google_protobuf_timestamp_pb.Timestamp.fromDate(new Date(Date.now()))
@@ -24,7 +23,7 @@ const createItinerary = async (
     .setQuery(query)
 
   const request = new PlanRequest()
-  request.setItineraryConfig(itineraryConfig)
+  request.setItineraryConfig(itineraryConfig).setUserId(creatorId)
 
   const client = new ConciergeBackendClient(ENVOY_URL)
   const response = await client.getPlan(request, {})

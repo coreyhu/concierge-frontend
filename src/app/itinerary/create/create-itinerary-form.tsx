@@ -78,6 +78,7 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
+  const { data: session } = useSession()
 
   async function onSubmit(data: CreateItineraryFormValues) {
     const [startHour, startMinute] = data.start_time
@@ -92,6 +93,7 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
     const endTime = new Date(data.itinerary_date)
     endTime.setHours(endHour, endMinute)
 
+    console.log(session)
     const resp = createItinerary(
       data.goal,
       data.location,

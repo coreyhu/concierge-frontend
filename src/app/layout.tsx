@@ -8,9 +8,6 @@ import { SiteHeader } from '@/components/nav/site-header'
 import { SiteFooter } from '@/components/nav/site-footer'
 import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { ThemeProvider } from '@/components/theme-provider'
-import { getServerSession } from 'next-auth/next'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
-import AuthSessionProvider from '@/app/api/auth/authsession-provider'
 
 export const metadata: Metadata = {
   title: {
@@ -34,8 +31,6 @@ type RootLayoutProps = {
 }
 
 export default async function RootLayout({ children }: RootLayoutProps) {
-  const session = await getServerSession(authOptions)
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
@@ -45,16 +40,14 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           fontSans.variable
         )}
       >
-        <AuthSessionProvider session={session}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            <div className="relative flex min-h-screen flex-col">
-              <SiteHeader />
-              <div className="flex-1">{children}</div>
-              <SiteFooter />
-            </div>
-            <TailwindIndicator />
-          </ThemeProvider>
-        </AuthSessionProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <div className="relative flex min-h-screen flex-col">
+            <SiteHeader />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+          </div>
+          <TailwindIndicator />
+        </ThemeProvider>
       </body>
     </html>
   )

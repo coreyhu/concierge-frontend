@@ -34,7 +34,6 @@ import {
   IconChevronRight,
 } from '@tabler/icons-react'
 import { createItinerary } from '@/api/api'
-import { useSession } from 'next-auth/react'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -74,7 +73,6 @@ export function CreateItineraryForm() {
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
-  const { data: session } = useSession()
 
   async function onSubmit(data: CreateItineraryFormValues) {
     const [startHour, startMinute] = data.start_time
@@ -89,13 +87,13 @@ export function CreateItineraryForm() {
     const endTime = new Date(data.itinerary_date)
     endTime.setHours(endHour, endMinute)
 
-    console.log(session)
     const resp = createItinerary(
       data.goal,
       data.location,
       startTime,
       endTime,
-      session?.user.id as string
+      ''
+      // session?.user.id as string
     )
     console.log(resp)
   }

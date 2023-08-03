@@ -74,7 +74,10 @@ function SignupForm() {
         name: error.name,
         message: error.message,
       }
-    console.log(authError)
+    if (authError) {
+      console.log(authError)
+      throw new Error(authError?.message)
+    }
   }
 
   const formFields = (

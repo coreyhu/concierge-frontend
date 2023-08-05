@@ -41,34 +41,34 @@ export class ConciergeBackendClient {
   methodDescriptorCreateUser = new grpcWeb.MethodDescriptor(
     '/ConciergeBackend/CreateUser',
     grpcWeb.MethodType.UNARY,
-    protobuf_session_pb.CreateUserRequest,
-    protobuf_session_pb.CreateUserResponse,
-    (request: protobuf_session_pb.CreateUserRequest) => {
+    protobuf_session_pb.CreateUserProfileRequest,
+    protobuf_session_pb.CreateUserProfileResponse,
+    (request: protobuf_session_pb.CreateUserProfileRequest) => {
       return request.serializeBinary()
     },
-    protobuf_session_pb.CreateUserResponse.deserializeBinary
+    protobuf_session_pb.CreateUserProfileResponse.deserializeBinary
   )
 
   createUser(
-    request: protobuf_session_pb.CreateUserRequest,
+    request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null
-  ): Promise<protobuf_session_pb.CreateUserResponse>
+  ): Promise<protobuf_session_pb.CreateUserProfileResponse>
 
   createUser(
-    request: protobuf_session_pb.CreateUserRequest,
+    request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.CreateUserResponse
+      response: protobuf_session_pb.CreateUserProfileResponse
     ) => void
-  ): grpcWeb.ClientReadableStream<protobuf_session_pb.CreateUserResponse>
+  ): grpcWeb.ClientReadableStream<protobuf_session_pb.CreateUserProfileResponse>
 
   createUser(
-    request: protobuf_session_pb.CreateUserRequest,
+    request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null,
     callback?: (
       err: grpcWeb.RpcError,
-      response: protobuf_session_pb.CreateUserResponse
+      response: protobuf_session_pb.CreateUserProfileResponse
     ) => void
   ) {
     if (callback !== undefined) {

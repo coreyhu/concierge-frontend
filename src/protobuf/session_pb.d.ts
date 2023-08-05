@@ -33,52 +33,106 @@ export namespace ResponseMetadata {
   }
 }
 
-export class UserAccountMsg extends jspb.Message {
+export class UserProfileMsg extends jspb.Message {
   getFirstName(): string
-  setFirstName(value: string): UserAccountMsg
+  setFirstName(value: string): UserProfileMsg
 
   getLastName(): string
-  setLastName(value: string): UserAccountMsg
-
-  getEmail(): string
-  setEmail(value: string): UserAccountMsg
-
-  getPassword(): string
-  setPassword(value: string): UserAccountMsg
+  setLastName(value: string): UserProfileMsg
 
   getUsername(): string
-  setUsername(value: string): UserAccountMsg
+  setUsername(value: string): UserProfileMsg
 
   getInterestsList(): Array<string>
-  setInterestsList(value: Array<string>): UserAccountMsg
-  clearInterestsList(): UserAccountMsg
-  addInterests(value: string, index?: number): UserAccountMsg
+  setInterestsList(value: Array<string>): UserProfileMsg
+  clearInterestsList(): UserProfileMsg
+  addInterests(value: string, index?: number): UserProfileMsg
 
   serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): UserAccountMsg.AsObject
+  toObject(includeInstance?: boolean): UserProfileMsg.AsObject
   static toObject(
     includeInstance: boolean,
-    msg: UserAccountMsg
-  ): UserAccountMsg.AsObject
+    msg: UserProfileMsg
+  ): UserProfileMsg.AsObject
   static serializeBinaryToWriter(
-    message: UserAccountMsg,
+    message: UserProfileMsg,
     writer: jspb.BinaryWriter
   ): void
-  static deserializeBinary(bytes: Uint8Array): UserAccountMsg
+  static deserializeBinary(bytes: Uint8Array): UserProfileMsg
   static deserializeBinaryFromReader(
-    message: UserAccountMsg,
+    message: UserProfileMsg,
     reader: jspb.BinaryReader
-  ): UserAccountMsg
+  ): UserProfileMsg
 }
 
-export namespace UserAccountMsg {
+export namespace UserProfileMsg {
   export type AsObject = {
     firstName: string
     lastName: string
-    email: string
-    password: string
     username: string
     interestsList: Array<string>
+  }
+}
+
+export class CreateUserProfileRequest extends jspb.Message {
+  getUserDetails(): UserProfileMsg | undefined
+  setUserDetails(value?: UserProfileMsg): CreateUserProfileRequest
+  hasUserDetails(): boolean
+  clearUserDetails(): CreateUserProfileRequest
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): CreateUserProfileRequest.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: CreateUserProfileRequest
+  ): CreateUserProfileRequest.AsObject
+  static serializeBinaryToWriter(
+    message: CreateUserProfileRequest,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): CreateUserProfileRequest
+  static deserializeBinaryFromReader(
+    message: CreateUserProfileRequest,
+    reader: jspb.BinaryReader
+  ): CreateUserProfileRequest
+}
+
+export namespace CreateUserProfileRequest {
+  export type AsObject = {
+    userDetails?: UserProfileMsg.AsObject
+  }
+}
+
+export class CreateUserProfileResponse extends jspb.Message {
+  getUserProfileId(): string
+  setUserProfileId(value: string): CreateUserProfileResponse
+
+  getMetadata(): ResponseMetadata | undefined
+  setMetadata(value?: ResponseMetadata): CreateUserProfileResponse
+  hasMetadata(): boolean
+  clearMetadata(): CreateUserProfileResponse
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): CreateUserProfileResponse.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: CreateUserProfileResponse
+  ): CreateUserProfileResponse.AsObject
+  static serializeBinaryToWriter(
+    message: CreateUserProfileResponse,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): CreateUserProfileResponse
+  static deserializeBinaryFromReader(
+    message: CreateUserProfileResponse,
+    reader: jspb.BinaryReader
+  ): CreateUserProfileResponse
+}
+
+export namespace CreateUserProfileResponse {
+  export type AsObject = {
+    userProfileId: string
+    metadata?: ResponseMetadata.AsObject
   }
 }
 
@@ -275,68 +329,6 @@ export namespace PlaceMsg {
     rating: number
     maxRating: number
     nRatings: number
-  }
-}
-
-export class CreateUserRequest extends jspb.Message {
-  getUserDetails(): UserAccountMsg | undefined
-  setUserDetails(value?: UserAccountMsg): CreateUserRequest
-  hasUserDetails(): boolean
-  clearUserDetails(): CreateUserRequest
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserRequest.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserRequest
-  ): CreateUserRequest.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserRequest,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserRequest
-  static deserializeBinaryFromReader(
-    message: CreateUserRequest,
-    reader: jspb.BinaryReader
-  ): CreateUserRequest
-}
-
-export namespace CreateUserRequest {
-  export type AsObject = {
-    userDetails?: UserAccountMsg.AsObject
-  }
-}
-
-export class CreateUserResponse extends jspb.Message {
-  getUserId(): string
-  setUserId(value: string): CreateUserResponse
-
-  getMetadata(): ResponseMetadata | undefined
-  setMetadata(value?: ResponseMetadata): CreateUserResponse
-  hasMetadata(): boolean
-  clearMetadata(): CreateUserResponse
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserResponse.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserResponse
-  ): CreateUserResponse.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserResponse,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserResponse
-  static deserializeBinaryFromReader(
-    message: CreateUserResponse,
-    reader: jspb.BinaryReader
-  ): CreateUserResponse
-}
-
-export namespace CreateUserResponse {
-  export type AsObject = {
-    userId: string
-    metadata?: ResponseMetadata.AsObject
   }
 }
 

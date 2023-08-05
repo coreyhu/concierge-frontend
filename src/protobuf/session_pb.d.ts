@@ -33,32 +33,106 @@ export namespace ResponseMetadata {
   }
 }
 
-export class UserContextMsg extends jspb.Message {
+export class UserProfileMsg extends jspb.Message {
+  getFirstName(): string
+  setFirstName(value: string): UserProfileMsg
+
+  getLastName(): string
+  setLastName(value: string): UserProfileMsg
+
+  getUsername(): string
+  setUsername(value: string): UserProfileMsg
+
   getInterestsList(): Array<string>
-  setInterestsList(value: Array<string>): UserContextMsg
-  clearInterestsList(): UserContextMsg
-  addInterests(value: string, index?: number): UserContextMsg
+  setInterestsList(value: Array<string>): UserProfileMsg
+  clearInterestsList(): UserProfileMsg
+  addInterests(value: string, index?: number): UserProfileMsg
 
   serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): UserContextMsg.AsObject
+  toObject(includeInstance?: boolean): UserProfileMsg.AsObject
   static toObject(
     includeInstance: boolean,
-    msg: UserContextMsg
-  ): UserContextMsg.AsObject
+    msg: UserProfileMsg
+  ): UserProfileMsg.AsObject
   static serializeBinaryToWriter(
-    message: UserContextMsg,
+    message: UserProfileMsg,
     writer: jspb.BinaryWriter
   ): void
-  static deserializeBinary(bytes: Uint8Array): UserContextMsg
+  static deserializeBinary(bytes: Uint8Array): UserProfileMsg
   static deserializeBinaryFromReader(
-    message: UserContextMsg,
+    message: UserProfileMsg,
     reader: jspb.BinaryReader
-  ): UserContextMsg
+  ): UserProfileMsg
 }
 
-export namespace UserContextMsg {
+export namespace UserProfileMsg {
   export type AsObject = {
+    firstName: string
+    lastName: string
+    username: string
     interestsList: Array<string>
+  }
+}
+
+export class CreateUserProfileRequest extends jspb.Message {
+  getUserDetails(): UserProfileMsg | undefined
+  setUserDetails(value?: UserProfileMsg): CreateUserProfileRequest
+  hasUserDetails(): boolean
+  clearUserDetails(): CreateUserProfileRequest
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): CreateUserProfileRequest.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: CreateUserProfileRequest
+  ): CreateUserProfileRequest.AsObject
+  static serializeBinaryToWriter(
+    message: CreateUserProfileRequest,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): CreateUserProfileRequest
+  static deserializeBinaryFromReader(
+    message: CreateUserProfileRequest,
+    reader: jspb.BinaryReader
+  ): CreateUserProfileRequest
+}
+
+export namespace CreateUserProfileRequest {
+  export type AsObject = {
+    userDetails?: UserProfileMsg.AsObject
+  }
+}
+
+export class CreateUserProfileResponse extends jspb.Message {
+  getUserProfileId(): string
+  setUserProfileId(value: string): CreateUserProfileResponse
+
+  getMetadata(): ResponseMetadata | undefined
+  setMetadata(value?: ResponseMetadata): CreateUserProfileResponse
+  hasMetadata(): boolean
+  clearMetadata(): CreateUserProfileResponse
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): CreateUserProfileResponse.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: CreateUserProfileResponse
+  ): CreateUserProfileResponse.AsObject
+  static serializeBinaryToWriter(
+    message: CreateUserProfileResponse,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): CreateUserProfileResponse
+  static deserializeBinaryFromReader(
+    message: CreateUserProfileResponse,
+    reader: jspb.BinaryReader
+  ): CreateUserProfileResponse
+}
+
+export namespace CreateUserProfileResponse {
+  export type AsObject = {
+    userProfileId: string
+    metadata?: ResponseMetadata.AsObject
   }
 }
 

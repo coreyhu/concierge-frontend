@@ -38,8 +38,8 @@ export class ConciergeBackendClient {
     this.options_ = options
   }
 
-  methodDescriptorCreateUser = new grpcWeb.MethodDescriptor(
-    '/ConciergeBackend/CreateUser',
+  methodDescriptorCreateUserProfile = new grpcWeb.MethodDescriptor(
+    '/ConciergeBackend/CreateUserProfile',
     grpcWeb.MethodType.UNARY,
     protobuf_session_pb.CreateUserProfileRequest,
     protobuf_session_pb.CreateUserProfileResponse,
@@ -49,12 +49,12 @@ export class ConciergeBackendClient {
     protobuf_session_pb.CreateUserProfileResponse.deserializeBinary
   )
 
-  createUser(
+  createUserProfile(
     request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null
   ): Promise<protobuf_session_pb.CreateUserProfileResponse>
 
-  createUser(
+  createUserProfile(
     request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (
@@ -63,7 +63,7 @@ export class ConciergeBackendClient {
     ) => void
   ): grpcWeb.ClientReadableStream<protobuf_session_pb.CreateUserProfileResponse>
 
-  createUser(
+  createUserProfile(
     request: protobuf_session_pb.CreateUserProfileRequest,
     metadata: grpcWeb.Metadata | null,
     callback?: (
@@ -73,18 +73,18 @@ export class ConciergeBackendClient {
   ) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
-        this.hostname_ + '/ConciergeBackend/CreateUser',
+        this.hostname_ + '/ConciergeBackend/CreateUserProfile',
         request,
         metadata || {},
-        this.methodDescriptorCreateUser,
+        this.methodDescriptorCreateUserProfile,
         callback
       )
     }
     return this.client_.unaryCall(
-      this.hostname_ + '/ConciergeBackend/CreateUser',
+      this.hostname_ + '/ConciergeBackend/CreateUserProfile',
       request,
       metadata || {},
-      this.methodDescriptorCreateUser
+      this.methodDescriptorCreateUserProfile
     )
   }
 

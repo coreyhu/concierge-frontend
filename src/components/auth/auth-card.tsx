@@ -14,7 +14,7 @@ type AuthCardProps = {
   title: string
   description: string
   children: React.ReactNode
-  footer: React.ReactNode
+  footer?: React.ReactNode
 }
 
 function AuthCard({ title, description, children, footer }: AuthCardProps) {
@@ -28,9 +28,11 @@ function AuthCard({ title, description, children, footer }: AuthCardProps) {
         <OauthOptions />
         {children}
       </CardContent>
-      <CardFooter className="flex flex-col content-stretch space-y-2">
-        {footer}
-      </CardFooter>
+      {footer && (
+        <CardFooter className="flex flex-col content-stretch space-y-2">
+          {footer}
+        </CardFooter>
+      )}
     </Card>
   )
 }

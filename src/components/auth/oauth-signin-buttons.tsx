@@ -25,6 +25,7 @@ const GithubSignInButton = ({
         redirectTo: `${location.origin}/auth/callback`,
       },
     })
+    if (error) console.log(data, error)
   }
 
   return (
@@ -57,8 +58,7 @@ const GoogleSignInButton = ({
         },
       },
     })
-
-    console.log(data, error)
+    if (error) console.log(data, error)
   }
 
   return (

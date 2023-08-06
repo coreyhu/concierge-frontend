@@ -17,10 +17,10 @@ interface UserAvatarProps {
   fallback?: string
 }
 
-function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
+export function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
   const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
   return (
-    <Avatar className="h-9 w-9 cursor-pointer rounded-lg transition-shadow duration-100 hover:drop-shadow-md">
+    <Avatar className="h-9 w-9 cursor-pointer transition-shadow duration-100 hover:drop-shadow-md">
       <AvatarImage
         className="transition-transform duration-100 hover:scale-105"
         src={src}
@@ -43,7 +43,7 @@ function fallbackTextFromUsername(username: string) {
   return `${firstLetter.toUpperCase()}${lastLetter.toUpperCase()}`
 }
 
-async function UserProfileButton({
+export function UserProfileButton({
   name,
   profileImageUrl,
 }: UserProfileButtonProps) {
@@ -70,5 +70,3 @@ async function UserProfileButton({
     </DropdownMenu>
   )
 }
-
-export { UserAvatar, UserProfileButton }

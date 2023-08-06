@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
 import { UserProfileButton } from '@/components/auth/user-profile-button'
 import { cookies } from 'next/headers'
+import { getUserProfile } from '@/api/supabase-api'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,15 +16,14 @@ export async function SiteHeader() {
   // const session = await getServerSession(authOptions)
   // const sessionUser = session?.user || null
   let userActions
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (user) {
+  const profile = await getUserProfile({ client: supabase })
+
+  if (profile) {
     userActions = (
       <>
         <UserProfileButton
-          name={user.user_metadata.name}
-          profileImageUrl={user.user_metadata.avatar_url}
+          handle={profile.handle}
+          profileImageUrl={profile.avatar_url}
         />
       </>
     )

@@ -16,45 +16,50 @@ import {
   FormMessage,
 } from '../ui/form'
 import { generateUsername } from 'unique-username-generator'
+import { type ProfileSchema } from '@/api/supabase-api'
 
-const createProfileFormSchema = z.object({
-  username: z.string({ required_error: 'A username is required.' }),
-  first_name: z.string({
-    required_error: 'Please input your first name.',
-  }),
-  last_name: z.string({
-    required_error: 'Please input your last name.',
-  }),
-  interests: z.string({
-    required_error:
-      'Tell us a little about what interests you (comma-seperated).',
-  }),
+const editProfileFormSchema = z.object({
+  username: z
+    .string({ required_error: 'A username is required.' })
+    .min(5, 'Username must be at least 5 characters long.'),
+  full_name: z.string().optional(),
+  interests: z
+    .string({
+      required_error:
+        'Tell us a little about what interests you (comma-seperated).',
+    })
+    .optional(),
 })
 
-const defaultValues: Partial<z.infer<typeof createProfileFormSchema>> = {
-  username: undefined,
-  first_name: undefined,
-  last_name: undefined,
-  interests: '',
+type EditProfileProps = {
+  profile: ProfileSchema
 }
 
-function CreateProfileForm() {
+function EditProfileForm({ profile }: EditProfileProps) {
   const supabase = createClientComponentClient()
-  const form = useForm<z.infer<typeof createProfileFormSchema>>({
-    resolver: zodResolver(createProfileFormSchema),
+
+  const defaultValues: Partial<z.infer<typeof editProfileFormSchema>> = {
+    username: profile.username,
+    full_name: profile.full_name,
+    interests: profile.interests?.join(', ') || '',
+  }
+  const form = useForm<z.infer<typeof editProfileFormSchema>>({
+    resolver: zodResolver(editProfileFormSchema),
     defaultValues: defaultValues,
   })
 
-  async function onSubmit(values: z.infer<typeof createProfileFormSchema>) {
+  async function onSubmit(values: z.infer<typeof editProfileFormSchema>) {
     console.log(values)
-    const interestsList = values.interests.split(/,\s+/)
-    const { error } = await supabase.from('profiles').insert({
-      username: values.username,
-      first_name: values.first_name,
-      last_name: values.last_name,
-      interests: interestsList,
-    })
-    console.log(error)
+    const interestsList = values.interests?.split(/,\s+/)
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({
+        username: values.username,
+        full_name: values.full_name,
+        interests: interestsList,
+      })
+      .eq('id', profile.id)
+    console.log(error, data)
   }
 
   const formFields = (
@@ -78,23 +83,10 @@ function CreateProfileForm() {
       />
       <FormField
         control={form.control}
-        name="first_name"
+        name="full_name"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>First Name</FormLabel>
-            <FormControl>
-              <Input {...field} />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-      <FormField
-        control={form.control}
-        name="last_name"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>Last Name</FormLabel>
+            <FormLabel>Full Name</FormLabel>
             <FormControl>
               <Input {...field} />
             </FormControl>
@@ -126,11 +118,11 @@ function CreateProfileForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         {formFields}
         <Button className="w-full" type="submit">
-          Create Profile
+          Update Profile
         </Button>
       </form>
     </Form>
   )
 }
 
-export { CreateProfileForm }
+export { EditProfileForm }

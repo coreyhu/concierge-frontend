@@ -20,7 +20,7 @@ export default function CreateItineraryPage({ params }: ParamsProps) {
           Find activities matching your plan
         </p>
       </div>
-      <Separator />
+      <Separator orientation="vertical" />
       <FindActivityForm itineraryID={params.itineraryID} />
     </div>
   )

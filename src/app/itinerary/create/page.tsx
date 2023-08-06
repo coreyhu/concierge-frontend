@@ -1,8 +1,19 @@
 import { Separator } from '@/components/ui/separator'
 import { CreateItineraryForm } from '@/app/itinerary/create/create-itinerary-form'
 import { IconMapPin } from '@tabler/icons-react'
+import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
+import { cookies } from 'next/headers'
 
-export default function CreateItineraryPage() {
+export default async function CreateItineraryPage() {
+  const supabase = createServerComponentClient({ cookies })
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    return <div>Not signed in</div>
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -15,7 +26,7 @@ export default function CreateItineraryPage() {
         </p>
       </div>
       <Separator />
-      <CreateItineraryForm />
+      <CreateItineraryForm user={user} />
     </div>
   )
 }

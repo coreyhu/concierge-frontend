@@ -34,7 +34,7 @@ import {
   IconChevronRight,
 } from '@tabler/icons-react'
 import { createItinerary } from '@/api/api'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { User } from '@supabase/auth-helpers-nextjs'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -69,20 +69,17 @@ const defaultValues: Partial<CreateItineraryFormValues> = {
   location: '',
 }
 
-export function CreateItineraryForm() {
-  const supabase = createClientComponentClient()
+type CreateItineraryFormProps = {
+  user: User
+}
+
+export function CreateItineraryForm({ user }: CreateItineraryFormProps) {
   const form = useForm<CreateItineraryFormValues>({
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
 
   async function onSubmit(data: CreateItineraryFormValues) {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    console.log(user)
-
     const [startHour, startMinute] = data.start_time
       .split(':')
       .map((elem) => Number(elem))

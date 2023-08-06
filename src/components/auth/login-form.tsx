@@ -38,7 +38,6 @@ function LoginForm() {
   })
 
   async function onSubmit(values: z.infer<typeof loginFormSchema>) {
-    console.log(values)
     const { data, error } = await supabase.auth.signInWithPassword({
       email: values.email,
       password: values.password,

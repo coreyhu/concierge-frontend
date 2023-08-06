@@ -16,7 +16,7 @@ export async function SiteHeader() {
   // const session = await getServerSession(authOptions)
   // const sessionUser = session?.user || null
   let userActions
-  const profile = await getUserProfile({ supabase })
+  const profile = await getUserProfile({ client: supabase })
 
   if (profile) {
     userActions = (

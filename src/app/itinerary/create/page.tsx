@@ -3,13 +3,14 @@ import { CreateItineraryForm } from '@/app/itinerary/create/create-itinerary-for
 import { IconMapPin } from '@tabler/icons-react'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
 import { cookies } from 'next/headers'
-import { getUserProfile } from '@/api/supabase-api'
 
 export default async function CreateItineraryPage() {
   const supabase = createServerComponentClient({ cookies })
-  const profile = await getUserProfile({ supabase })
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
-  if (!profile) {
+  if (!user) {
     return <div>Not signed in</div>
   }
 
@@ -25,7 +26,7 @@ export default async function CreateItineraryPage() {
         </p>
       </div>
       <Separator />
-      <CreateItineraryForm profile={profile} />
+      <CreateItineraryForm user={user} />
     </div>
   )
 }

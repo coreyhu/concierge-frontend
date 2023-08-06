@@ -21,7 +21,12 @@ interface UserAvatarProps {
   fallback?: string
 }
 
-export function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
+export function UserAvatar({
+  src,
+  size = 'sm',
+  alt,
+  fallback,
+}: UserAvatarProps) {
   const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
 
   let classNames =
@@ -39,7 +44,7 @@ export function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
   }
 
   return (
-    <Avatar className="h-9 w-9 cursor-pointer transition-shadow duration-100 hover:drop-shadow-md">
+    <Avatar className={classNames}>
       <AvatarImage
         className="transition-transform duration-100 hover:scale-105"
         src={src}
@@ -63,7 +68,7 @@ function fallbackTextFromUserHandle(handle: string) {
 }
 
 export function UserProfileButton({
-  name,
+  handle,
   profileImageUrl,
 }: UserProfileButtonProps) {
   // const userImage = profileImageUrl

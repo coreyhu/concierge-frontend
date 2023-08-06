@@ -7,7 +7,7 @@ import { cookies } from 'next/headers'
 
 export default async function EditProfilePage() {
   const supabase = createServerComponentClient({ cookies })
-  const profile = await getUserProfile({ supabase })
+  const profile = await getUserProfile({ client: supabase })
 
   if (!profile) {
     return <div>Not Signed In</div>

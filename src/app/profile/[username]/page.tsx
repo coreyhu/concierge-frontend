@@ -20,7 +20,7 @@ export default async function ProfilePage({
 }) {
   const supabase = createServerComponentClient({ cookies })
 
-  const profile = await getUserProfile({ client: supabase, username: username })
+  const profile = await getUserProfile({ supabase, username: username })
 
   if (!profile) {
     return <div>User {username} not found</div>

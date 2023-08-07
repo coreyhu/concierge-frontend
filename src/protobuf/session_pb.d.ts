@@ -33,51 +33,31 @@ export namespace ResponseMetadata {
   }
 }
 
-export class UserAccountMsg extends jspb.Message {
-  getFirstName(): string
-  setFirstName(value: string): UserAccountMsg
-
-  getLastName(): string
-  setLastName(value: string): UserAccountMsg
-
-  getEmail(): string
-  setEmail(value: string): UserAccountMsg
-
-  getPassword(): string
-  setPassword(value: string): UserAccountMsg
-
-  getUsername(): string
-  setUsername(value: string): UserAccountMsg
-
+export class UserContextMsg extends jspb.Message {
   getInterestsList(): Array<string>
-  setInterestsList(value: Array<string>): UserAccountMsg
-  clearInterestsList(): UserAccountMsg
-  addInterests(value: string, index?: number): UserAccountMsg
+  setInterestsList(value: Array<string>): UserContextMsg
+  clearInterestsList(): UserContextMsg
+  addInterests(value: string, index?: number): UserContextMsg
 
   serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): UserAccountMsg.AsObject
+  toObject(includeInstance?: boolean): UserContextMsg.AsObject
   static toObject(
     includeInstance: boolean,
-    msg: UserAccountMsg
-  ): UserAccountMsg.AsObject
+    msg: UserContextMsg
+  ): UserContextMsg.AsObject
   static serializeBinaryToWriter(
-    message: UserAccountMsg,
+    message: UserContextMsg,
     writer: jspb.BinaryWriter
   ): void
-  static deserializeBinary(bytes: Uint8Array): UserAccountMsg
+  static deserializeBinary(bytes: Uint8Array): UserContextMsg
   static deserializeBinaryFromReader(
-    message: UserAccountMsg,
+    message: UserContextMsg,
     reader: jspb.BinaryReader
-  ): UserAccountMsg
+  ): UserContextMsg
 }
 
-export namespace UserAccountMsg {
+export namespace UserContextMsg {
   export type AsObject = {
-    firstName: string
-    lastName: string
-    email: string
-    password: string
-    username: string
     interestsList: Array<string>
   }
 }
@@ -85,16 +65,6 @@ export namespace UserAccountMsg {
 export class ItineraryConfigMsg extends jspb.Message {
   getLocation(): string
   setLocation(value: string): ItineraryConfigMsg
-
-  getCreatorId(): string
-  setCreatorId(value: string): ItineraryConfigMsg
-
-  getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined
-  setCreatedAt(
-    value?: google_protobuf_timestamp_pb.Timestamp
-  ): ItineraryConfigMsg
-  hasCreatedAt(): boolean
-  clearCreatedAt(): ItineraryConfigMsg
 
   getStartTime(): google_protobuf_timestamp_pb.Timestamp | undefined
   setStartTime(
@@ -131,8 +101,6 @@ export class ItineraryConfigMsg extends jspb.Message {
 export namespace ItineraryConfigMsg {
   export type AsObject = {
     location: string
-    creatorId: string
-    createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject
     startTime?: google_protobuf_timestamp_pb.Timestamp.AsObject
     endTime?: google_protobuf_timestamp_pb.Timestamp.AsObject
     query: string
@@ -278,71 +246,11 @@ export namespace PlaceMsg {
   }
 }
 
-export class CreateUserRequest extends jspb.Message {
-  getUserDetails(): UserAccountMsg | undefined
-  setUserDetails(value?: UserAccountMsg): CreateUserRequest
-  hasUserDetails(): boolean
-  clearUserDetails(): CreateUserRequest
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserRequest.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserRequest
-  ): CreateUserRequest.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserRequest,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserRequest
-  static deserializeBinaryFromReader(
-    message: CreateUserRequest,
-    reader: jspb.BinaryReader
-  ): CreateUserRequest
-}
-
-export namespace CreateUserRequest {
-  export type AsObject = {
-    userDetails?: UserAccountMsg.AsObject
-  }
-}
-
-export class CreateUserResponse extends jspb.Message {
-  getUserId(): string
-  setUserId(value: string): CreateUserResponse
-
-  getMetadata(): ResponseMetadata | undefined
-  setMetadata(value?: ResponseMetadata): CreateUserResponse
-  hasMetadata(): boolean
-  clearMetadata(): CreateUserResponse
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserResponse.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserResponse
-  ): CreateUserResponse.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserResponse,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserResponse
-  static deserializeBinaryFromReader(
-    message: CreateUserResponse,
-    reader: jspb.BinaryReader
-  ): CreateUserResponse
-}
-
-export namespace CreateUserResponse {
-  export type AsObject = {
-    userId: string
-    metadata?: ResponseMetadata.AsObject
-  }
-}
-
 export class PlanRequest extends jspb.Message {
-  getUserId(): string
-  setUserId(value: string): PlanRequest
+  getUserContext(): UserContextMsg | undefined
+  setUserContext(value?: UserContextMsg): PlanRequest
+  hasUserContext(): boolean
+  clearUserContext(): PlanRequest
 
   getItineraryConfig(): ItineraryConfigMsg | undefined
   setItineraryConfig(value?: ItineraryConfigMsg): PlanRequest
@@ -368,7 +276,7 @@ export class PlanRequest extends jspb.Message {
 
 export namespace PlanRequest {
   export type AsObject = {
-    userId: string
+    userContext?: UserContextMsg.AsObject
     itineraryConfig?: ItineraryConfigMsg.AsObject
   }
 }

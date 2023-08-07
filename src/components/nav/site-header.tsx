@@ -4,34 +4,39 @@ import { siteConfig } from '@/config/site'
 import { Button } from '@/components/ui/button'
 import { MainNav } from '@/components/nav/main-nav'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { getServerSession } from 'next-auth/next'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
-import { UserProfileButton } from '../auth/user-profile-button'
+import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
+import { UserProfileButton } from '@/components/auth/user-profile-button'
+import { cookies } from 'next/headers'
+import { getUserProfile } from '@/api/supabase-api'
+
+export const dynamic = 'force-dynamic'
 
 export async function SiteHeader() {
-  const session = await getServerSession(authOptions)
+  const supabase = createServerComponentClient({ cookies })
+  // const session = await getServerSession(authOptions)
+  // const sessionUser = session?.user || null
   let userActions
-  const sessionUser = session?.user || null
-  if (sessionUser) {
-    console.log(session)
+  const profile = await getUserProfile({ supabase })
+
+  if (profile) {
     userActions = (
-      <React.Fragment>
+      <>
         <UserProfileButton
-          name={sessionUser.name || ''}
-          profileImageUrl={sessionUser.image || ''}
+          handle={profile.handle}
+          profileImageUrl={profile.avatar_url}
         />
-      </React.Fragment>
+      </>
     )
   } else {
     userActions = (
-      <React.Fragment>
+      <>
         <Link href={siteConfig.links.login}>
           <Button>Login</Button>
         </Link>
         <Link href={siteConfig.links.signup}>
           <Button variant="ghost">Sign Up</Button>
         </Link>
-      </React.Fragment>
+      </>
     )
   }
 

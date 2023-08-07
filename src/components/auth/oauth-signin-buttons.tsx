@@ -1,9 +1,12 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { signIn } from 'next-auth/react'
+import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 import { IconBrandGithubFilled, IconBrandGoogle } from '@tabler/icons-react'
 
+export const dynamic = 'force-dynamic'
+
+const supabase = createClientComponentClient()
 interface GithubSigninButtonProps {
   buttonText?: string
   buttonProps?: React.ComponentProps<typeof Button>
@@ -15,8 +18,18 @@ const GithubSignInButton = ({
   buttonProps = { variant: 'outline' },
   iconProps = { className: 'mr-2 h-4 w-4' },
 }: GithubSigninButtonProps) => {
+  async function signInWithGitHub() {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: `${location.origin}/auth/callback`,
+      },
+    })
+    if (error) console.log(data, error)
+  }
+
   return (
-    <Button {...buttonProps} onClick={async () => await signIn('github')}>
+    <Button {...buttonProps} onClick={signInWithGitHub}>
       <IconBrandGithubFilled {...iconProps} />
       {buttonText}
     </Button>
@@ -34,8 +47,22 @@ const GoogleSignInButton = ({
   buttonProps = { variant: 'outline' },
   iconProps = { className: 'mr-2 h-4 w-4' },
 }: GoogleSigninButtonProps) => {
+  async function signInWithGoogle() {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${location.origin}/auth/callback`,
+        queryParams: {
+          access_type: 'offline',
+          prompt: 'consent',
+        },
+      },
+    })
+    if (error) console.log(data, error)
+  }
+
   return (
-    <Button {...buttonProps} onClick={async () => await signIn('google')}>
+    <Button {...buttonProps} onClick={signInWithGoogle}>
       <IconBrandGoogle
         strokeWidth={3}
         strokeLinecap="square"

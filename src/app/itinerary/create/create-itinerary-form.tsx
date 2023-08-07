@@ -24,8 +24,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover'
-import { useToast } from '@/components/ui/use-toast'
-import { ToastAction } from '@/components/ui/toast'
 import {
   IconCalendar,
   IconTargetArrow,
@@ -36,6 +34,7 @@ import {
   IconChevronRight,
 } from '@tabler/icons-react'
 import { createItinerary } from '@/api/api'
+import { ProfileSchema } from '@/api/supabase-api'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -66,24 +65,39 @@ const defaultValues: Partial<CreateItineraryFormValues> = {
   goal: '',
   itinerary_date: new Date(Date.now()),
   start_time: format(new Date(Date.now()), 'HH:mm'),
-  end_time: '03:31',
+  end_time: '23:59',
   location: '',
 }
 
-export function CreateItineraryForm() {
-  const { toast } = useToast()
+type CreateItineraryFormProps = {
+  profile: ProfileSchema
+}
+
+export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
   const form = useForm<CreateItineraryFormValues>({
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
 
-  function onSubmit(data: CreateItineraryFormValues) {
+  async function onSubmit(data: CreateItineraryFormValues) {
+    const [startHour, startMinute] = data.start_time
+      .split(':')
+      .map((elem) => Number(elem))
+    const startTime = new Date(data.itinerary_date)
+    startTime.setHours(startHour, startMinute)
+
+    const [endHour, endMinute] = data.end_time
+      .split(':')
+      .map((elem) => Number(elem))
+    const endTime = new Date(data.itinerary_date)
+    endTime.setHours(endHour, endMinute)
+
     const resp = createItinerary(
       data.goal,
       data.location,
-      new Date(data.start_time),
-      new Date(data.end_time),
-      ''
+      startTime,
+      endTime,
+      profile.interests || []
     )
     console.log(resp)
   }
@@ -240,19 +254,7 @@ export function CreateItineraryForm() {
           )}
         />
 
-        <Button
-          type="submit"
-          onClick={() => {
-            toast({
-              title: 'Scheduled: Catch up ',
-              description: 'Friday, February 10, 2023 at 5:57 PM',
-              action: (
-                <ToastAction altText="Goto schedule to undo">Undo</ToastAction>
-              ),
-            })
-          }}
-          className="mx-4 pr-1.5"
-        >
+        <Button type="submit" className="mx-4 pr-1.5">
           Create an Itinerary
           <IconChevronRight />
         </Button>

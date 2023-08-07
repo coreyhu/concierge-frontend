@@ -10,17 +10,41 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SignOutButton } from './signout-button'
+import Link from 'next/link'
+
+const sizes = ['xs', 'sm', 'md', 'lg', 'xlg']
 
 interface UserAvatarProps {
   src: string
+  size?: (typeof sizes)[number]
   alt?: string
   fallback?: string
 }
 
-function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
+export function UserAvatar({
+  src,
+  size = 'sm',
+  alt,
+  fallback,
+}: UserAvatarProps) {
   const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
+
+  let classNames =
+    'cursor-pointer transition-shadow duration-100 hover:drop-shadow-md'
+  if (size === 'xs') {
+    classNames = 'h-9 w-9 ' + classNames
+  } else if (size === 'sm') {
+    classNames = 'h-20 w-20 ' + classNames
+  } else if (size === 'md') {
+    classNames = 'h-32 w-32 ' + classNames
+  } else if (size === 'lg') {
+    classNames = 'h-54 w-54 ' + classNames
+  } else if (size === 'xl') {
+    classNames = 'h-64 w-64 ' + classNames
+  }
+
   return (
-    <Avatar className="h-9 w-9 cursor-pointer rounded-lg transition-shadow duration-100 hover:drop-shadow-md">
+    <Avatar className={classNames}>
       <AvatarImage
         className="transition-transform duration-100 hover:scale-105"
         src={src}
@@ -32,34 +56,43 @@ function UserAvatar({ src, alt, fallback }: UserAvatarProps) {
 }
 
 interface UserProfileButtonProps {
-  name: string
+  handle?: string
   profileImageUrl: string
 }
 
-function fallbackTextFromUsername(username: string) {
-  const nameWords = username.split(' ')
-  const firstLetter = nameWords[0][0]
-  const lastLetter = nameWords[nameWords.length - 1][0]
-  return `${firstLetter.toUpperCase()}${lastLetter.toUpperCase()}`
+function fallbackTextFromUserHandle(handle: string) {
+  return (
+    handle.charAt(1).toUpperCase() +
+    handle.charAt(handle.length - 1).toUpperCase()
+  )
 }
 
-async function UserProfileButton({
-  name,
+export function UserProfileButton({
+  handle,
   profileImageUrl,
 }: UserProfileButtonProps) {
-  const userImage = profileImageUrl
-  const altText = name
-  const fallbackText = fallbackTextFromUsername(name)
+  // const userImage = profileImageUrl
+  const altText = handle
+  const fallbackText = handle ? fallbackTextFromUserHandle(handle) : undefined
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <UserAvatar src={userImage} alt={altText} fallback={fallbackText} />
+        <UserAvatar
+          src={profileImageUrl}
+          alt={altText}
+          size="xs"
+          fallback={fallbackText}
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end">
-        <DropdownMenuLabel>Hi, {name}</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          Hi, <span className="font-bold">{handle}</span>
+        </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>
+            <Link href="/profile/">Profile</Link>
+          </DropdownMenuItem>
           <DropdownMenuItem>Settings</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
@@ -70,5 +103,3 @@ async function UserProfileButton({
     </DropdownMenu>
   )
 }
-
-export { UserAvatar, UserProfileButton }

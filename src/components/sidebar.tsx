@@ -11,9 +11,15 @@ type SidebarNavProps = React.HTMLAttributes<HTMLElement> & {
     href: string
     title: string
   }>
+  urlPrefix?: string
 }
 
-export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
+export function SidebarNav({
+  className,
+  items,
+  urlPrefix,
+  ...props
+}: SidebarNavProps) {
   const pathname = usePathname()
 
   return (
@@ -27,7 +33,7 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
       {items.map((item) => (
         <Link
           key={item.href}
-          href={item.href}
+          href={urlPrefix ? urlPrefix + item.href : item.href}
           className={cn(
             buttonVariants({ variant: 'ghost' }),
             pathname === item.href

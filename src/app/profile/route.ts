@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   // https://supabase.com/docs/guides/auth/auth-helpers/nextjs#managing-sign-in-with-code-exchange
   const requestUrl = new URL(request.url)
   const supabase = createRouteHandlerClient({ cookies })
-  const profile = await getUserProfile({ client: supabase })
+  const profile = await getUserProfile({ supabase })
   if (profile) {
     // Redirect to user's profile page
     return NextResponse.redirect(

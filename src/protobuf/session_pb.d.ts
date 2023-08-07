@@ -33,122 +33,38 @@ export namespace ResponseMetadata {
   }
 }
 
-export class UserProfileMsg extends jspb.Message {
-  getFirstName(): string
-  setFirstName(value: string): UserProfileMsg
-
-  getLastName(): string
-  setLastName(value: string): UserProfileMsg
-
-  getUsername(): string
-  setUsername(value: string): UserProfileMsg
-
+export class UserContextMsg extends jspb.Message {
   getInterestsList(): Array<string>
-  setInterestsList(value: Array<string>): UserProfileMsg
-  clearInterestsList(): UserProfileMsg
-  addInterests(value: string, index?: number): UserProfileMsg
+  setInterestsList(value: Array<string>): UserContextMsg
+  clearInterestsList(): UserContextMsg
+  addInterests(value: string, index?: number): UserContextMsg
 
   serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): UserProfileMsg.AsObject
+  toObject(includeInstance?: boolean): UserContextMsg.AsObject
   static toObject(
     includeInstance: boolean,
-    msg: UserProfileMsg
-  ): UserProfileMsg.AsObject
+    msg: UserContextMsg
+  ): UserContextMsg.AsObject
   static serializeBinaryToWriter(
-    message: UserProfileMsg,
+    message: UserContextMsg,
     writer: jspb.BinaryWriter
   ): void
-  static deserializeBinary(bytes: Uint8Array): UserProfileMsg
+  static deserializeBinary(bytes: Uint8Array): UserContextMsg
   static deserializeBinaryFromReader(
-    message: UserProfileMsg,
+    message: UserContextMsg,
     reader: jspb.BinaryReader
-  ): UserProfileMsg
+  ): UserContextMsg
 }
 
-export namespace UserProfileMsg {
+export namespace UserContextMsg {
   export type AsObject = {
-    firstName: string
-    lastName: string
-    username: string
     interestsList: Array<string>
-  }
-}
-
-export class CreateUserProfileRequest extends jspb.Message {
-  getUserDetails(): UserProfileMsg | undefined
-  setUserDetails(value?: UserProfileMsg): CreateUserProfileRequest
-  hasUserDetails(): boolean
-  clearUserDetails(): CreateUserProfileRequest
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserProfileRequest.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserProfileRequest
-  ): CreateUserProfileRequest.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserProfileRequest,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserProfileRequest
-  static deserializeBinaryFromReader(
-    message: CreateUserProfileRequest,
-    reader: jspb.BinaryReader
-  ): CreateUserProfileRequest
-}
-
-export namespace CreateUserProfileRequest {
-  export type AsObject = {
-    userDetails?: UserProfileMsg.AsObject
-  }
-}
-
-export class CreateUserProfileResponse extends jspb.Message {
-  getUserProfileId(): string
-  setUserProfileId(value: string): CreateUserProfileResponse
-
-  getMetadata(): ResponseMetadata | undefined
-  setMetadata(value?: ResponseMetadata): CreateUserProfileResponse
-  hasMetadata(): boolean
-  clearMetadata(): CreateUserProfileResponse
-
-  serializeBinary(): Uint8Array
-  toObject(includeInstance?: boolean): CreateUserProfileResponse.AsObject
-  static toObject(
-    includeInstance: boolean,
-    msg: CreateUserProfileResponse
-  ): CreateUserProfileResponse.AsObject
-  static serializeBinaryToWriter(
-    message: CreateUserProfileResponse,
-    writer: jspb.BinaryWriter
-  ): void
-  static deserializeBinary(bytes: Uint8Array): CreateUserProfileResponse
-  static deserializeBinaryFromReader(
-    message: CreateUserProfileResponse,
-    reader: jspb.BinaryReader
-  ): CreateUserProfileResponse
-}
-
-export namespace CreateUserProfileResponse {
-  export type AsObject = {
-    userProfileId: string
-    metadata?: ResponseMetadata.AsObject
   }
 }
 
 export class ItineraryConfigMsg extends jspb.Message {
   getLocation(): string
   setLocation(value: string): ItineraryConfigMsg
-
-  getCreatorId(): string
-  setCreatorId(value: string): ItineraryConfigMsg
-
-  getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined
-  setCreatedAt(
-    value?: google_protobuf_timestamp_pb.Timestamp
-  ): ItineraryConfigMsg
-  hasCreatedAt(): boolean
-  clearCreatedAt(): ItineraryConfigMsg
 
   getStartTime(): google_protobuf_timestamp_pb.Timestamp | undefined
   setStartTime(
@@ -185,8 +101,6 @@ export class ItineraryConfigMsg extends jspb.Message {
 export namespace ItineraryConfigMsg {
   export type AsObject = {
     location: string
-    creatorId: string
-    createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject
     startTime?: google_protobuf_timestamp_pb.Timestamp.AsObject
     endTime?: google_protobuf_timestamp_pb.Timestamp.AsObject
     query: string
@@ -333,8 +247,10 @@ export namespace PlaceMsg {
 }
 
 export class PlanRequest extends jspb.Message {
-  getUserId(): string
-  setUserId(value: string): PlanRequest
+  getUserContext(): UserContextMsg | undefined
+  setUserContext(value?: UserContextMsg): PlanRequest
+  hasUserContext(): boolean
+  clearUserContext(): PlanRequest
 
   getItineraryConfig(): ItineraryConfigMsg | undefined
   setItineraryConfig(value?: ItineraryConfigMsg): PlanRequest
@@ -360,7 +276,7 @@ export class PlanRequest extends jspb.Message {
 
 export namespace PlanRequest {
   export type AsObject = {
-    userId: string
+    userContext?: UserContextMsg.AsObject
     itineraryConfig?: ItineraryConfigMsg.AsObject
   }
 }

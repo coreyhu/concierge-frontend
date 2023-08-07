@@ -11,15 +11,15 @@ type ProfileSchema = {
 }
 
 const getUserProfile = async ({
-  client,
+  supabase,
   id,
   username,
 }: {
-  client: SupabaseClient
+  supabase: SupabaseClient
   id?: string
   username?: string
 }) => {
-  const selectPromise = client
+  const selectPromise = supabase
     .from('profiles')
     .select('id, username, full_name, interests, bio, avatar_url')
   let filterPromise = selectPromise
@@ -31,7 +31,7 @@ const getUserProfile = async ({
   } else {
     const {
       data: { user },
-    } = await client.auth.getUser()
+    } = await supabase.auth.getUser()
     if (!user) return null
     filterPromise = selectPromise.eq('id', user.id)
   }

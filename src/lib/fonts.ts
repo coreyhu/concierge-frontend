@@ -1,14 +1,14 @@
 import {
-    JetBrains_Mono as FontMono,
-    Urbanist as FontSans,
+  JetBrains_Mono as FontMono,
+  Urbanist as FontSans,
 } from 'next/font/google'
 
 export const fontSans = FontSans({
-    subsets: ['latin'],
-    variable: '--font-sans',
+  subsets: ['latin'],
+  variable: '--font-sans',
 })
 
 export const fontMono = FontMono({
-    subsets: ['latin'],
-    variable: '--font-mono',
+  subsets: ['latin'],
+  variable: '--font-mono',
 })

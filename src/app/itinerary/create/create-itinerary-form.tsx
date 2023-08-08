@@ -80,7 +80,6 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
   })
 
   async function onSubmit(data: CreateItineraryFormValues) {
-    'use server'
     const [startHour, startMinute] = data.start_time
       .split(':')
       .map((elem) => Number(elem))

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const supabase = createRouteHandlerClient({ cookies })
 
   // Save to database
-  const plan = await createPlan(
+  createPlan(
     supabase,
     args.query,
     args.location,
@@ -58,4 +58,11 @@ export async function POST(request: Request) {
     args.endTime,
     args.userInterests
   )
+
+  supabase.from('itinerary_configs').insert({
+    query: args.query,
+    location: args.location,
+    start_time: args.startTime,
+    end_time: args.endTime,
+  })
 }

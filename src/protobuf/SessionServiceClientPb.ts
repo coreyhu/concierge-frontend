@@ -18,73 +18,73 @@ import * as grpcWeb from 'grpc-web'
 import * as protobuf_session_pb from '../protobuf/session_pb'
 
 export class ConciergeBackendClient {
-  client_: grpcWeb.AbstractClientBase
-  hostname_: string
-  credentials_: null | { [index: string]: string }
-  options_: null | { [index: string]: any }
+    client_: grpcWeb.AbstractClientBase
+    hostname_: string
+    credentials_: null | { [index: string]: string }
+    options_: null | { [index: string]: any }
 
-  constructor(
-    hostname: string,
-    credentials?: null | { [index: string]: string },
-    options?: null | { [index: string]: any }
-  ) {
-    if (!options) options = {}
-    if (!credentials) credentials = {}
-    options['format'] = 'text'
+    constructor(
+        hostname: string,
+        credentials?: null | { [index: string]: string },
+        options?: null | { [index: string]: any }
+    ) {
+        if (!options) options = {}
+        if (!credentials) credentials = {}
+        options['format'] = 'text'
 
-    this.client_ = new grpcWeb.GrpcWebClientBase(options)
-    this.hostname_ = hostname.replace(/\/+$/, '')
-    this.credentials_ = credentials
-    this.options_ = options
-  }
-
-  methodDescriptorGetPlan = new grpcWeb.MethodDescriptor(
-    '/ConciergeBackend/GetPlan',
-    grpcWeb.MethodType.UNARY,
-    protobuf_session_pb.PlanRequest,
-    protobuf_session_pb.PlanResponse,
-    (request: protobuf_session_pb.PlanRequest) => {
-      return request.serializeBinary()
-    },
-    protobuf_session_pb.PlanResponse.deserializeBinary
-  )
-
-  getPlan(
-    request: protobuf_session_pb.PlanRequest,
-    metadata: grpcWeb.Metadata | null
-  ): Promise<protobuf_session_pb.PlanResponse>
-
-  getPlan(
-    request: protobuf_session_pb.PlanRequest,
-    metadata: grpcWeb.Metadata | null,
-    callback: (
-      err: grpcWeb.RpcError,
-      response: protobuf_session_pb.PlanResponse
-    ) => void
-  ): grpcWeb.ClientReadableStream<protobuf_session_pb.PlanResponse>
-
-  getPlan(
-    request: protobuf_session_pb.PlanRequest,
-    metadata: grpcWeb.Metadata | null,
-    callback?: (
-      err: grpcWeb.RpcError,
-      response: protobuf_session_pb.PlanResponse
-    ) => void
-  ) {
-    if (callback !== undefined) {
-      return this.client_.rpcCall(
-        this.hostname_ + '/ConciergeBackend/GetPlan',
-        request,
-        metadata || {},
-        this.methodDescriptorGetPlan,
-        callback
-      )
+        this.client_ = new grpcWeb.GrpcWebClientBase(options)
+        this.hostname_ = hostname.replace(/\/+$/, '')
+        this.credentials_ = credentials
+        this.options_ = options
     }
-    return this.client_.unaryCall(
-      this.hostname_ + '/ConciergeBackend/GetPlan',
-      request,
-      metadata || {},
-      this.methodDescriptorGetPlan
+
+    methodDescriptorGetPlan = new grpcWeb.MethodDescriptor(
+        '/ConciergeBackend/GetPlan',
+        grpcWeb.MethodType.UNARY,
+        protobuf_session_pb.PlanRequest,
+        protobuf_session_pb.PlanResponse,
+        (request: protobuf_session_pb.PlanRequest) => {
+            return request.serializeBinary()
+        },
+        protobuf_session_pb.PlanResponse.deserializeBinary
     )
-  }
+
+    getPlan(
+        request: protobuf_session_pb.PlanRequest,
+        metadata: grpcWeb.Metadata | null
+    ): Promise<protobuf_session_pb.PlanResponse>
+
+    getPlan(
+        request: protobuf_session_pb.PlanRequest,
+        metadata: grpcWeb.Metadata | null,
+        callback: (
+            err: grpcWeb.RpcError,
+            response: protobuf_session_pb.PlanResponse
+        ) => void
+    ): grpcWeb.ClientReadableStream<protobuf_session_pb.PlanResponse>
+
+    getPlan(
+        request: protobuf_session_pb.PlanRequest,
+        metadata: grpcWeb.Metadata | null,
+        callback?: (
+            err: grpcWeb.RpcError,
+            response: protobuf_session_pb.PlanResponse
+        ) => void
+    ) {
+        if (callback !== undefined) {
+            return this.client_.rpcCall(
+                this.hostname_ + '/ConciergeBackend/GetPlan',
+                request,
+                metadata || {},
+                this.methodDescriptorGetPlan,
+                callback
+            )
+        }
+        return this.client_.unaryCall(
+            this.hostname_ + '/ConciergeBackend/GetPlan',
+            request,
+            metadata || {},
+            this.methodDescriptorGetPlan
+        )
+    }
 }

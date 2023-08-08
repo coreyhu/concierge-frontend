@@ -1,21 +1,63 @@
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
+import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'
+import { ConciergeBackendClient } from '@/protobuf/SessionServiceClientPb'
+import {
+    ItineraryConfigMsg,
+    PlanRequest,
+    UserContextMsg,
+} from '@/protobuf/session_pb'
+import {
+    SupabaseClient,
+    createRouteHandlerClient,
+} from '@supabase/auth-helpers-nextjs'
 import { cookies } from 'next/headers'
-import { NextResponse } from 'next/server'
 
-export const dynamic = 'force-dynamic'
+const ENVOY_URL = 'http://localhost:8080'
 
-export async function GET(request: Request) {
-  // The `/api/auth/callback` route is required for the server-side auth flow implemented
-  // by the Auth Helpers package. It exchanges an auth code for the user's session.
-  // https://supabase.com/docs/guides/auth/auth-helpers/nextjs#managing-sign-in-with-code-exchange
-  const requestUrl = new URL(request.url)
-  const code = requestUrl.searchParams.get('code')
+const createPlan = async (
+    supabase: SupabaseClient,
+    query: string,
+    location: string,
+    startTime: Date,
+    endTime: Date,
+    userInterests: string[]
+) => {
+    const itineraryConfig = new ItineraryConfigMsg()
+    itineraryConfig
+        .setLocation(location)
+        .setStartTime(
+            google_protobuf_timestamp_pb.Timestamp.fromDate(startTime)
+        )
+        .setEndTime(google_protobuf_timestamp_pb.Timestamp.fromDate(endTime))
+        .setQuery(query)
 
-  if (code) {
+    const userContext = new UserContextMsg()
+    userContext.setInterestsList(userInterests)
+
+    const request = new PlanRequest()
+    request.setItineraryConfig(itineraryConfig).setUserContext(userContext)
+
+    const client = new ConciergeBackendClient(ENVOY_URL)
+    const response = await client.getPlan(request, {})
+    const plan = response.toObject()
+
+    if (plan.plan) {
+        supabase.from('plans').insert({
+            activties: plan.plan.activitiesList,
+        })
+    }
+}
+
+export async function POST(request: Request) {
+    const args = await request.json()
     const supabase = createRouteHandlerClient({ cookies })
-    await supabase.auth.exchangeCodeForSession(code)
-  }
 
-  // URL to redirect to after sign in process completes
-  return NextResponse.redirect(requestUrl.origin)
+    // Save to database
+    const plan = await createPlan(
+        supabase,
+        args.query,
+        args.location,
+        args.startTime,
+        args.endTime,
+        args.userInterests
+    )
 }

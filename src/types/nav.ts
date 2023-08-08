@@ -1,14 +1,14 @@
 export type NavItem = {
-    title: string
-    href?: string
-    disabled?: boolean
-    external?: boolean
-    icon?: JSX.Element
-    label?: string
+  title: string
+  href?: string
+  disabled?: boolean
+  external?: boolean
+  icon?: JSX.Element
+  label?: string
 }
 
 export type NavItemWithChildren = NavItem & {
-    items: NavItemWithChildren[]
+  items: NavItemWithChildren[]
 }
 
 export type MainNavItem = NavItem

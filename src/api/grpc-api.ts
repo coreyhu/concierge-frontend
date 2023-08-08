@@ -6,7 +6,8 @@ import {
   PlanRequest,
   UserContextMsg,
 } from '@/protobuf/session_pb'
-import { ENVOY_URL } from './constants'
+
+const ENVOY_URL = 'http://localhost:8080'
 
 const createItinerary = async (
   query: string,

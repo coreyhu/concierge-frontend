@@ -13,5 +13,5 @@ export default async function AuthLayout({ children }: ItineraryLayoutProps) {
   if (profile) {
     redirect('/profile')
   }
-  return { children }
+  return <>{children}</>
 }

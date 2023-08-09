@@ -7,7 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
 import { UserProfileButton } from '@/components/auth/user-profile-button'
 import { cookies } from 'next/headers'
-import { getUserProfile } from '@/api/supabase-api'
+import { getUserProfile } from '@/utils/supabase-utils'
 
 export const dynamic = 'force-dynamic'
 

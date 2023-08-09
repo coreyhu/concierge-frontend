@@ -1,4 +1,4 @@
-import { getUserProfile } from '@/api/supabase-api'
+import { getUserProfile } from '@/utils/supabase-utils'
 import { UserAvatar } from '@/components/auth/user-profile-button'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

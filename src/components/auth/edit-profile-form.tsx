@@ -16,7 +16,7 @@ import {
   FormMessage,
 } from '../ui/form'
 import { generateUsername } from 'unique-username-generator'
-import { type ProfileSchema } from '@/api/supabase-api'
+import { type ProfileSchema } from '@/utils/supabase-utils'
 import { Textarea } from '@/components/ui/textarea'
 import { redirect } from 'next/navigation'
 

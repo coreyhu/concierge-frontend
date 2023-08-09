@@ -3,7 +3,7 @@ import { CreateItineraryForm } from '@/app/itinerary/create/create-itinerary-for
 import { IconMapPin } from '@tabler/icons-react'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
 import { cookies } from 'next/headers'
-import { getUserProfile } from '@/api/supabase-api'
+import { getUserProfile } from '@/utils/supabase-utils'
 
 export default async function CreateItineraryPage() {
   const supabase = createServerComponentClient({ cookies })

@@ -33,7 +33,7 @@ import {
   IconCurrentLocation,
   IconChevronRight,
 } from '@tabler/icons-react'
-import { ProfileSchema } from '@/api/supabase-api'
+import { ProfileSchema } from '@/utils/supabase-utils'
 import { redirect } from 'next/navigation'
 
 const createItineraryFormSchema = z.object({

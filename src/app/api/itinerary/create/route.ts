@@ -59,10 +59,31 @@ export async function POST(request: Request) {
     args.userInterests
   )
 
-  supabase.from('itinerary_configs').insert({
-    query: args.query,
-    location: args.location,
-    start_time: args.startTime,
-    end_time: args.endTime,
+  const { data, error } = await supabase
+    .from('itinerary_configs')
+    .insert({
+      query: args.query,
+      location: args.location,
+      start_time: args.startTime,
+      end_time: args.endTime,
+    })
+    .select('id')
+    .maybeSingle()
+  console.log(error)
+  if (error?.message) {
+    console.error(error)
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { 'content-type': 'application/json' },
+    })
+  } else if (!data) {
+    return new Response(JSON.stringify({ error: 'Got Unknown Error' }), {
+      status: 500,
+      headers: { 'content-type': 'application/json' },
+    })
+  }
+  console.log('Created itinerary with id: ' + data.id)
+  return new Response(JSON.stringify({ itinerary_id: data.id }), {
+    headers: { 'content-type': 'application/json' },
   })
 }

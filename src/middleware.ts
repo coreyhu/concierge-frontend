@@ -15,16 +15,14 @@ export async function middleware(req: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // if user is signed in and the current path is / redirect the user to /account
-  if (
-    user &&
-    (req.nextUrl.pathname === '/login' || req.nextUrl.pathname === '/signup')
-  ) {
-    return NextResponse.redirect(new URL('/profile', req.url))
+  // if user is signed in and the current path is an auth page redirect the user to /profile
+  if (user) {
+    // assumes user is accessing /profile, /login, or /signup from matcher below
+    return NextResponse.redirect(new URL(`/profile/${user.id}`, req.url))
   }
 
   // if user is not signed in and the current path is not / redirect the user to /
-  if (!user && req.nextUrl.pathname !== '/profile') {
+  if (!user && req.nextUrl.pathname === '/profile') {
     return NextResponse.redirect(new URL('/login', req.url))
   }
 

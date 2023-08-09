@@ -35,7 +35,7 @@ export default async function ProfilePage({
     const isCurrentUser = user && profile && user?.id === profile.id
     if (isCurrentUser) {
       return (
-        <Link href={`/profile/settings`}>
+        <Link href={`/settings`}>
           <Button>Edit Profile</Button>
         </Link>
       )

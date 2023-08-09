@@ -33,8 +33,8 @@ import {
   IconCurrentLocation,
   IconChevronRight,
 } from '@tabler/icons-react'
-import { createItinerary } from '@/api/grpc-api'
 import { ProfileSchema } from '@/api/supabase-api'
+import { redirect } from 'next/navigation'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -92,14 +92,21 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
     const endTime = new Date(data.itinerary_date)
     endTime.setHours(endHour, endMinute)
 
-    const resp = createItinerary(
-      data.goal,
-      data.location,
-      startTime,
-      endTime,
-      profile.interests || []
-    )
-    console.log(resp)
+    const resp = await fetch('/api/itinerary/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        goal: data.goal,
+        location: data.location,
+        startTime: startTime,
+        endTime: endTime,
+        interests: profile.interests || [],
+      }),
+    })
+    const itinerary = await resp.json()
+    redirect(`/itinerary/${itinerary.id}`)
   }
 
   return (
@@ -173,10 +180,12 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
                   <FormControl>
                     <Button
                       variant="outline"
-                      className={cn(
-                        'pl-3 text-left font-normal',
-                        !field.value && 'text-muted-foreground'
-                      )}
+                      className={
+                        cn(
+                          'pl-3 text-left font-normal',
+                          !field.value && 'text-muted-foreground'
+                        ) + ' text-base'
+                      }
                     >
                       {field.value ? (
                         format(field.value, 'PPP')
@@ -192,9 +201,7 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
                     mode="single"
                     selected={field.value}
                     onSelect={field.onChange}
-                    disabled={(date) =>
-                      date > new Date() || date < new Date('1900-01-01')
-                    }
+                    disabled={(date) => date < new Date()}
                     initialFocus
                   />
                 </PopoverContent>

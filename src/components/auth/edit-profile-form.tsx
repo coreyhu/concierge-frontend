@@ -18,6 +18,7 @@ import {
 import { generateUsername } from 'unique-username-generator'
 import { type ProfileSchema } from '@/api/supabase-api'
 import { Textarea } from '@/components/ui/textarea'
+import { redirect } from 'next/navigation'
 
 const editProfileFormSchema = z.object({
   username: z
@@ -41,9 +42,9 @@ function EditProfileForm({ profile }: EditProfileProps) {
   const supabase = createClientComponentClient()
 
   const defaultValues: Partial<z.infer<typeof editProfileFormSchema>> = {
-    username: profile.username,
-    full_name: profile.full_name,
-    bio: profile.bio,
+    username: profile.username || '',
+    full_name: profile.full_name || '',
+    bio: profile.bio || '',
     interests: profile.interests?.join(', ') || '',
   }
   const form = useForm<z.infer<typeof editProfileFormSchema>>({
@@ -63,7 +64,7 @@ function EditProfileForm({ profile }: EditProfileProps) {
         interests: interestsList,
       })
       .eq('id', profile.id)
-    console.log(error, data)
+    redirect(`/profile/${profile.id}`)
   }
 
   const formFields = (

@@ -91,12 +91,15 @@ export function UserProfileButton({
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Link href="/profile" className="h-full w-full">
+            <Link
+              href={`/profile/${handle?.slice(1)}`}
+              className="h-full w-full"
+            >
               Profile
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <Link href="/profile/settings" className="h-full w-full">
+            <Link href="/settings" className="h-full w-full">
               Settings
             </Link>
           </DropdownMenuItem>

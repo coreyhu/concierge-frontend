@@ -14,11 +14,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '../ui/form'
-import { generateUsername } from 'unique-username-generator'
+} from '../../components/ui/form'
 import { type ProfileSchema } from '@/utils/supabase-utils'
 import { Textarea } from '@/components/ui/textarea'
-import { redirect } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 
 const editProfileFormSchema = z.object({
   username: z
@@ -40,6 +39,7 @@ type EditProfileProps = {
 
 function EditProfileForm({ profile }: EditProfileProps) {
   const supabase = createClientComponentClient()
+  const router = useRouter()
 
   const defaultValues: Partial<z.infer<typeof editProfileFormSchema>> = {
     username: profile.username || '',
@@ -64,7 +64,8 @@ function EditProfileForm({ profile }: EditProfileProps) {
         interests: interestsList,
       })
       .eq('id', profile.id)
-    redirect(`/profile/${profile.id}`)
+    // redirect('/profile')
+    router.push('/profile')
   }
 
   const formFields = (
@@ -76,11 +77,7 @@ function EditProfileForm({ profile }: EditProfileProps) {
           <FormItem>
             <FormLabel>Username</FormLabel>
             <FormControl>
-              <Input
-                placeholder={generateUsername()}
-                type="username"
-                {...field}
-              />
+              <Input type="username" {...field} />
             </FormControl>
             <FormMessage />
           </FormItem>

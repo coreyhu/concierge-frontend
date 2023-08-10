@@ -1,5 +1,5 @@
 import { Separator } from '@/components/ui/separator'
-import { EditProfileForm } from '@/components/auth/edit-profile-form'
+import { EditProfileForm } from '@/app/settings/edit-profile-form'
 import { IconUserCog } from '@tabler/icons-react'
 import { getUserProfile } from '@/utils/supabase-utils'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'

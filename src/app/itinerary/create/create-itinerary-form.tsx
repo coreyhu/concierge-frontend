@@ -33,8 +33,8 @@ import {
   IconCurrentLocation,
   IconChevronRight,
 } from '@tabler/icons-react'
-import { ProfileSchema } from '@/utils/supabase-utils'
-import { redirect } from 'next/navigation'
+import { createItinerary } from '@/utils/itinerary-utils'
+import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().max(60, {
@@ -69,11 +69,8 @@ const defaultValues: Partial<CreateItineraryFormValues> = {
   location: '',
 }
 
-type CreateItineraryFormProps = {
-  profile: ProfileSchema
-}
-
-export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
+export function CreateItineraryForm() {
+  const supabase = createClientComponentClient()
   const form = useForm<CreateItineraryFormValues>({
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
@@ -92,21 +89,7 @@ export function CreateItineraryForm({ profile }: CreateItineraryFormProps) {
     const endTime = new Date(data.itinerary_date)
     endTime.setHours(endHour, endMinute)
 
-    const resp = await fetch('/api/itinerary/create', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        goal: data.goal,
-        location: data.location,
-        startTime: startTime,
-        endTime: endTime,
-        interests: profile.interests || [],
-      }),
-    })
-    const itinerary = await resp.json()
-    redirect(`/itinerary/${itinerary.id}`)
+    createItinerary(supabase, data.goal, data.location, startTime, endTime)
   }
 
   return (

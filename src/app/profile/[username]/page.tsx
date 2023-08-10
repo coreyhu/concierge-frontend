@@ -1,4 +1,4 @@
-import { getUserProfile } from '@/api/supabase-api'
+import { getUserProfile } from '@/utils/supabase-utils'
 import { UserAvatar } from '@/components/auth/user-profile-button'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -35,7 +35,7 @@ export default async function ProfilePage({
     const isCurrentUser = user && profile && user?.id === profile.id
     if (isCurrentUser) {
       return (
-        <Link href={`/profile/settings`}>
+        <Link href={`/settings`}>
           <Button>Edit Profile</Button>
         </Link>
       )
@@ -44,11 +44,19 @@ export default async function ProfilePage({
     }
   }
 
+  const missingDetails = (
+    <span className="text-muted-foreground">Nothing here yet</span>
+  )
+
   return (
     <Card>
       <CardHeader className="flex flex-row">
         <aside className="col-span-1 mx-8 flex flex-col items-center gap-y-3">
-          <UserAvatar src={profile.avatar_url} size="md" alt={profile.handle} />
+          <UserAvatar
+            src={profile.avatar_url}
+            size="md"
+            handle={profile.handle}
+          />
           <div>
             <CardTitle className="text-2xl">{profile.handle}</CardTitle>
             <CardDescription className="text-lg">
@@ -62,19 +70,17 @@ export default async function ProfilePage({
         <div className="container mx-4 flex flex-col gap-y-4 self-center justify-self-center">
           <div>
             <p className="text-lg font-bold">About Me</p>
-            <div>{profile.bio}</div>
+            <div>{profile.bio || missingDetails}</div>
           </div>
 
           <div>
             <h4 className="text-lg font-bold">Interests</h4>
             <div className="space-x-1 space-y-1">
               {profile.interests?.map((interest, i) => (
-                // <li key={'user_interest_' + i}>
                 <Badge key={'user_interest_' + i} variant="outline">
                   {interest}
                 </Badge>
-                // </li>
-              ))}
+              )) || missingDetails}
             </div>
           </div>
         </div>

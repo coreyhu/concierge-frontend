@@ -8,49 +8,64 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Skeleton } from '@/components/ui/skeleton'
 import { SignOutButton } from './signout-button'
 import Link from 'next/link'
+
+function fallbackTextFromUserHandle(handle: string) {
+  return (
+    handle.charAt(1).toUpperCase() +
+    handle.charAt(handle.length - 1).toUpperCase()
+  )
+}
 
 const sizes = ['xs', 'sm', 'md', 'lg', 'xlg']
 
 interface UserAvatarProps {
   src: string
+  avatarProps?: React.ComponentProps<typeof Avatar>
+  avatarImageProps?: React.ComponentProps<typeof AvatarImage>
   size?: (typeof sizes)[number]
-  alt?: string
-  fallback?: string
+  handle?: string
 }
 
 export function UserAvatar({
   src,
   size = 'sm',
-  alt,
-  fallback,
+  avatarProps,
+  avatarImageProps,
+  handle,
 }: UserAvatarProps) {
-  const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
+  const fallbackText = handle ? fallbackTextFromUserHandle(handle) : undefined
+  // const fallbackComponent = fallback || <Skeleton className="h-full w-full" />
 
-  let classNames =
-    'cursor-pointer transition-shadow duration-100 hover:drop-shadow-md'
+  const fallback = (
+    <span className={`text-${size === 'md' ? 'base' : size}`}>
+      {fallbackText}
+    </span>
+  )
+
+  let avatarClassNames = avatarProps?.className || ''
   if (size === 'xs') {
-    classNames = 'h-9 w-9 ' + classNames
+    avatarClassNames = 'h-9 w-9 ' + avatarClassNames
   } else if (size === 'sm') {
-    classNames = 'h-20 w-20 ' + classNames
+    avatarClassNames = 'h-20 w-20 ' + avatarClassNames
   } else if (size === 'md') {
-    classNames = 'h-32 w-32 ' + classNames
+    avatarClassNames = 'h-32 w-32 ' + avatarClassNames
   } else if (size === 'lg') {
-    classNames = 'h-54 w-54 ' + classNames
+    avatarClassNames = 'h-54 w-54 ' + avatarClassNames
   } else if (size === 'xl') {
-    classNames = 'h-64 w-64 ' + classNames
+    avatarClassNames = 'h-64 w-64 ' + avatarClassNames
   }
 
   return (
-    <Avatar className={classNames}>
+    <Avatar {...avatarProps} className={avatarClassNames}>
       <AvatarImage
-        className="transition-transform duration-100 hover:scale-105"
-        src={src}
-        alt={alt}
+        // className="transition-transform duration-100 hover:scale-105"
+        src={src || `https://source.boringavatars.com/marble/160/${handle}`}
+        alt={handle}
+        {...avatarImageProps}
       />
-      <AvatarFallback>{fallbackComponent}</AvatarFallback>
+      <AvatarFallback>{fallback}</AvatarFallback>
     </Avatar>
   )
 }
@@ -60,29 +75,14 @@ interface UserProfileButtonProps {
   profileImageUrl: string
 }
 
-function fallbackTextFromUserHandle(handle: string) {
-  return (
-    handle.charAt(1).toUpperCase() +
-    handle.charAt(handle.length - 1).toUpperCase()
-  )
-}
-
 export function UserProfileButton({
   handle,
   profileImageUrl,
 }: UserProfileButtonProps) {
-  // const userImage = profileImageUrl
-  const altText = handle
-  const fallbackText = handle ? fallbackTextFromUserHandle(handle) : undefined
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <UserAvatar
-          src={profileImageUrl}
-          alt={altText}
-          size="xs"
-          fallback={fallbackText}
-        />
+        <UserAvatar src={profileImageUrl} handle={handle} size="xs" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end">
         <DropdownMenuLabel>
@@ -91,9 +91,18 @@ export function UserProfileButton({
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Link href="/profile/">Profile</Link>
+            <Link
+              href={`/profile/${handle?.slice(1)}`}
+              className="h-full w-full"
+            >
+              Profile
+            </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuItem>
+            <Link href="/settings" className="h-full w-full">
+              Settings
+            </Link>
+          </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>

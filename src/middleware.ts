@@ -2,6 +2,7 @@ import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
 import { NextResponse } from 'next/server'
 
 import type { NextRequest } from 'next/server'
+import { getUserProfile } from './utils/supabase-utils'
 
 export async function middleware(req: NextRequest) {
   const res = NextResponse.next()
@@ -15,10 +16,14 @@ export async function middleware(req: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  const profile = await getUserProfile({ supabase })
+
   // if user is signed in and the current path is an auth page redirect the user to /profile
-  if (user) {
+  if (profile) {
     // assumes user is accessing /profile, /login, or /signup from matcher below
-    return NextResponse.redirect(new URL(`/profile/${user.id}`, req.url))
+    return NextResponse.redirect(
+      new URL(`/profile/${profile?.username}`, req.url)
+    )
   }
 
   // if user is not signed in and the current path is not / redirect the user to /

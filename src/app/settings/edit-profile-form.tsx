@@ -64,6 +64,10 @@ function EditProfileForm({ profile }: EditProfileProps) {
         interests: interestsList,
       })
       .eq('id', profile.id)
+
+    if (error) {
+      console.error(error)
+    }
     // redirect('/profile')
     router.push('/profile')
   }

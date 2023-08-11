@@ -55,7 +55,7 @@ function EditProfileForm({ profile }: EditProfileProps) {
   async function onSubmit(values: z.infer<typeof editProfileFormSchema>) {
     console.log(values)
     const interestsList = values.interests?.split(/,\s+/)
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('profiles')
       .update({
         username: values.username,

@@ -1,4 +1,3 @@
-import SidebarLayout from '@/components/sidebar-layout'
 const sidebarNavItems = [
   {
     title: 'Create',
@@ -23,13 +22,5 @@ interface ItineraryLayoutProps {
 }
 
 export default function ItineraryLayout({ children }: ItineraryLayoutProps) {
-  return (
-    <SidebarLayout
-      title="Itinerary"
-      subtitle="Tell us a little about your availability"
-      sidebarItems={sidebarNavItems}
-    >
-      {children}
-    </SidebarLayout>
-  )
+  return <div>{children}</div>
 }

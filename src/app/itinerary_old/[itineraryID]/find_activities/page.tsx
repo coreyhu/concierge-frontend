@@ -1,6 +1,6 @@
 import { Separator } from '@/components/ui/separator'
 import { IconMapPin } from '@tabler/icons-react'
-import { FindActivityForm } from '@/app/itinerary/[itineraryID]/find_activities/find-activities-form'
+import { FindActivityForm } from '@/app/itinerary_old/[itineraryID]/find_activities/find-activities-form'
 
 interface ParamsProps {
   params: {

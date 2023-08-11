@@ -11,7 +11,7 @@ import * as React from 'react'
 
 type AuthCardProps = {
   title: string
-  description: string
+  description: string | React.ReactNode
   children: React.ReactNode
   footer?: React.ReactNode
   className?: string

@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
 import { cookies } from 'next/headers'
-import { Card } from '@/components/ui/card'
 
 export default async function ViewItineraryPage({
   params: { itineraryID },
@@ -20,9 +19,7 @@ export default async function ViewItineraryPage({
     <>
       {data?.map((plan, planIdx) => {
         return (
-          <Card key={`plan-${planIdx}`}>
-            <h1>Viewing Itinerary {itineraryID}</h1>
-            <h2>Activities</h2>
+          <div key={`plan-${planIdx}`}>
             {plan.activities.map(
               (
                 activity: {
@@ -41,7 +38,7 @@ export default async function ViewItineraryPage({
                 )
               }
             )}
-          </Card>
+          </div>
         )
       })}
     </>

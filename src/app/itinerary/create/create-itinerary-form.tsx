@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { format } from 'date-fns'
+import { format, parse } from 'date-fns'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
@@ -27,14 +27,16 @@ import {
   IconCalendar,
   IconTargetArrow,
   IconChevronRight,
+  IconChevronUp,
+  IconChevronDown,
 } from '@tabler/icons-react'
-import { createItinerary } from '@/utils/itinerary-utils'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { usePlannerContext } from '../layout'
 
 const createItineraryFormSchema = z.object({
-  goal: z.string().max(60, {
+  goal: z.string().min(2, 'This field must be at least 2 characters').max(60, {
     message: 'The plan goal must not be longer than 30 characters.',
   }),
   itinerary_date: z.date({
@@ -62,33 +64,61 @@ const defaultValues: Partial<CreateItineraryFormValues> = {
   goal: '',
   itinerary_date: new Date(Date.now()),
   start_time: format(new Date(Date.now()), 'HH:mm'),
-  end_time: '20:00',
+  end_time: '',
   location: '',
 }
 
 export function CreateItineraryForm() {
+  const router = useRouter()
+  const { setItineraryFields, itineraryFields } = usePlannerContext()
   const [advancedSearch, setAdvancedSearch] = useState(false)
-  const supabase = createClientComponentClient()
   const form = useForm<CreateItineraryFormValues>({
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
+  useEffect(() => {
+    if (itineraryFields?.query) {
+      console.log('rerouting')
+      router.push('/itinerary/plan')
+    }
+  }, [itineraryFields, router])
 
   async function onSubmit(data: CreateItineraryFormValues) {
-    console.log('calling onSubmit')
-    const [startHour, startMinute] = data.start_time
-      .split(':')
-      .map((elem) => Number(elem))
-    const startTime = new Date(data.itinerary_date)
-    startTime.setHours(startHour, startMinute)
+    const config = {
+      query: data.goal || '',
+      location: '',
+      startTime: new Date(Date.now()),
+      endTime: parse('23:59', 'HH:mm', new Date(Date.now())),
+    }
 
-    const [endHour, endMinute] = data.end_time
-      .split(':')
-      .map((elem) => Number(elem))
-    const endTime = new Date(data.itinerary_date)
-    endTime.setHours(endHour, endMinute)
+    if (data.location) {
+      config.location = data.location
+    }
 
-    createItinerary(supabase, data.goal, data.location, startTime, endTime)
+    if (data.start_time) {
+      const [startHour, startMinute] = data.start_time
+        .split(':')
+        .map((elem) => Number(elem))
+      const startTime = new Date(data.itinerary_date)
+      startTime.setHours(startHour, startMinute)
+      config.startTime = startTime
+    }
+
+    if (data.end_time) {
+      const [endHour, endMinute] = data.end_time
+        .split(':')
+        .map((elem) => Number(elem))
+      const endTime = new Date(data.itinerary_date)
+      endTime.setHours(endHour, endMinute)
+      config.endTime = endTime
+    }
+
+    if (setItineraryFields) {
+      console.log('got to set fn with config', config)
+      setItineraryFields(config)
+    } else {
+      console.error('setItineraryFields is not defined')
+    }
   }
 
   return (
@@ -124,7 +154,7 @@ export function CreateItineraryForm() {
           className="w-1/4"
           onClick={() => setAdvancedSearch(!advancedSearch)}
         >
-          Advanced Search
+          Advanced {advancedSearch ? <IconChevronUp /> : <IconChevronDown />}
         </Button>
 
         {advancedSearch && (
@@ -133,7 +163,7 @@ export function CreateItineraryForm() {
               control={form.control}
               name="location"
               render={({ field }) => (
-                <FormItem className="flex flex-col ">
+                <FormItem className="col-span-2 flex flex-col sm:col-span-1 ">
                   <FormLabel className="flex flex-row items-center space-x-10">
                     Starting Location
                   </FormLabel>
@@ -157,7 +187,7 @@ export function CreateItineraryForm() {
               control={form.control}
               name="itinerary_date"
               render={({ field }) => (
-                <FormItem className="flex w-full flex-col ">
+                <FormItem className="col-span-2 flex flex-col sm:col-span-1 ">
                   <FormLabel className="flex flex-row items-center space-x-10">
                     Itinerary Date
                   </FormLabel>
@@ -200,7 +230,7 @@ export function CreateItineraryForm() {
               control={form.control}
               name="start_time"
               render={({ field }) => (
-                <FormItem className="flex w-full flex-col ">
+                <FormItem className="col-span-2 flex flex-col sm:col-span-1 ">
                   <FormLabel className="flex flex-row items-center space-x-10">
                     Start Time
                   </FormLabel>
@@ -223,13 +253,14 @@ export function CreateItineraryForm() {
               control={form.control}
               name="end_time"
               render={({ field }) => (
-                <FormItem className="flex w-full flex-col ">
+                <FormItem className="col-span-2 flex flex-col sm:col-span-1 ">
                   <FormLabel className="flex flex-row items-center space-x-10">
                     End Time
                   </FormLabel>
                   <FormControl>
                     <Input
                       type="time"
+                      placeholder="20:00"
                       className={cn(
                         'pl-3 text-left font-normal',
                         !field.value && 'text-muted-foreground'

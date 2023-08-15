@@ -1,0 +1,118 @@
+{
+    "plan": {
+        "activitiesList": [
+            {
+                "name": "Hiking in the Mountains",
+                "start": {
+                    "seconds": 1692108780,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692119580,
+                    "nanos": 0
+                },
+                "reasoning": "To start the itinerary with an outdoor activity that aligns with the user's interest in hiking.",
+                "suggestedActivityTypesList": [
+                    "hiking",
+                    "nature",
+                    "outdoor"
+                ],
+                "searchQuery": "hiking trails near [location]"
+            },
+            {
+                "name": "Board Games at a Local Cafe",
+                "start": {
+                    "seconds": 1692120600,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692127800,
+                    "nanos": 0
+                },
+                "reasoning": "To balance out the high-energy activity of hiking with a low-energy activity that aligns with the user's interest in board games.",
+                "suggestedActivityTypesList": [
+                    "cafe",
+                    "board games",
+                    "relaxing"
+                ],
+                "searchQuery": "board game cafes near [location]"
+            },
+            {
+                "name": "Dinner at a Popular Local Restaurant",
+                "start": {
+                    "seconds": 1692128700,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692134100,
+                    "nanos": 0
+                },
+                "reasoning": "To allocate an activity block for a meal and provide an opportunity to try local cuisine.",
+                "suggestedActivityTypesList": [
+                    "local cuisine",
+                    "restaurant",
+                    "meal"
+                ],
+                "searchQuery": "popular restaurants near [location]"
+            },
+            {
+                "name": "Biking along the Coastal Trail",
+                "start": {
+                    "seconds": 1692135000,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692142200,
+                    "nanos": 0
+                },
+                "reasoning": "To incorporate another outdoor activity that aligns with the user's interest in biking.",
+                "suggestedActivityTypesList": [
+                    "biking",
+                    "coastal",
+                    "outdoor"
+                ],
+                "searchQuery": "coastal biking trails near [location]"
+            },
+            {
+                "name": "Late Night Movie Marathon",
+                "start": {
+                    "seconds": 1692144000,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692158400,
+                    "nanos": 0
+                },
+                "reasoning": "To balance out the high-energy activity of biking with a low-energy activity that aligns with the user's interest in movies.",
+                "suggestedActivityTypesList": [
+                    "indoor",
+                    "movies",
+                    "relaxing"
+                ],
+                "searchQuery": "movie theaters near [location]"
+            },
+            {
+                "name": "Early Morning Sightseeing",
+                "start": {
+                    "seconds": 1692163800,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692169200,
+                    "nanos": 0
+                },
+                "reasoning": "To incorporate a sightseeing activity before the end of the itinerary.",
+                "suggestedActivityTypesList": [
+                    "sightseeing",
+                    "landmarks",
+                    "tourist attractions"
+                ],
+                "searchQuery": "tourist attractions near [location]"
+            }
+        ]
+    },
+    "metadata": {
+        "status": 0,
+        "message": ""
+    }
+}

@@ -15,19 +15,24 @@ const createPlan = async (
   supabase: SupabaseClient,
   itinerary_id: number,
   user_id: string,
-  query: string,
-  location: string,
-  startTime: Date,
-  endTime: Date,
-  userInterests: string[]
+  userInterests: string[],
+  query?: string,
+  location?: string,
+  startTime?: Date,
+  endTime?: Date
 ) => {
   console.log('Starting create plan')
   const itineraryConfig = new ItineraryConfigMsg()
-  itineraryConfig
-    .setLocation(location)
-    .setStartTime(google_protobuf_timestamp_pb.Timestamp.fromDate(startTime))
-    .setEndTime(google_protobuf_timestamp_pb.Timestamp.fromDate(endTime))
-    .setQuery(query)
+  if (query) itineraryConfig.setQuery(query)
+  if (location) itineraryConfig.setLocation(location)
+  if (startTime)
+    itineraryConfig.setStartTime(
+      google_protobuf_timestamp_pb.Timestamp.fromDate(startTime)
+    )
+  if (endTime)
+    itineraryConfig.setEndTime(
+      google_protobuf_timestamp_pb.Timestamp.fromDate(endTime)
+    )
 
   const userContext = new UserContextMsg()
   userContext.setInterestsList(userInterests)
@@ -69,9 +74,9 @@ async function uploadItineraryConfig(
   supabase: SupabaseClient,
   user_id: string,
   query: string,
-  location: string,
-  startTime: Date,
-  endTime: Date
+  location?: string,
+  startTime?: Date,
+  endTime?: Date
 ) {
   console.log('Uploading itinerary config')
 
@@ -103,17 +108,17 @@ async function uploadItineraryConfig(
 
 export async function createItinerary(
   supabase: SupabaseClient,
-  query: string,
-  location: string,
-  startTime: Date,
-  endTime: Date
+  query?: string,
+  location?: string,
+  startTime?: Date,
+  endTime?: Date
 ) {
   const profile = await getUserProfile({ supabase })
 
   const itinerary_id = await uploadItineraryConfig(
     supabase,
     profile?.id ?? 'guest',
-    query,
+    query ?? '',
     location,
     startTime,
     endTime
@@ -123,11 +128,11 @@ export async function createItinerary(
     supabase,
     itinerary_id,
     profile?.id ?? 'guest',
-    query,
+    profile?.interests ?? [],
+    query ?? '',
     location,
     startTime,
-    endTime,
-    profile?.interests ?? []
+    endTime
   )
   console.log(itinerary_id)
   return itinerary_id

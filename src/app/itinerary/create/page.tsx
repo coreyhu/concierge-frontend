@@ -1,11 +1,12 @@
+import { H1 } from '@/components/ui/typography'
 import { CreateItineraryForm } from './create-itinerary-form'
 
 export default function createItinerary() {
   return (
-    <section className="m-auto flex w-1/2 flex-col items-start justify-center">
-      <h1 className="mb-4 scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
+    <section className="m-auto flex w-4/5 flex-col items-start justify-center lg:w-1/2">
+      <H1>
         Create <br /> Your Itinerary
-      </h1>
+      </H1>
       <CreateItineraryForm />
     </section>
   )

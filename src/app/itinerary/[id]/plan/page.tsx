@@ -18,6 +18,7 @@ export default async function PlanPage({ params }: { params: { id: string } }) {
       method: 'get',
     })
   }
+
   fetchConfig()
 
   console.log(config)

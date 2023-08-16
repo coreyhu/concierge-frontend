@@ -1,6 +1,6 @@
 import { H4 } from '@/components/ui/typography'
-import { ActivityBlockType } from '../../layout'
 import ActivityCard from './activity-card'
+import { ActivityBlockType } from '@/types/itinerary'
 
 export default function PlanView({ plan }: { plan: ActivityBlockType[] }) {
   return (

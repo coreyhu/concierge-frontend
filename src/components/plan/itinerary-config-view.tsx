@@ -1,5 +1,3 @@
-'use client'
-
 import { H3, Muted } from '@/components/ui/typography'
 import { format } from 'date-fns'
 import { Button } from '@/components/ui/button'
@@ -12,10 +10,10 @@ export const ItineraryConfigView = ({
 }: {
   query: string
   location: string
-  startTime: Date
-  endTime: Date
+  startTime?: Date
+  endTime?: Date
 }) => {
-  function renderTime(startTime: Date | null, endTime: Date | null) {
+  function renderTime(startTime?: Date, endTime?: Date) {
     if (startTime && endTime) {
       const dateFmt = format(startTime, 'eeee MMMM d')
       const startTimeFmt = format(startTime, 'h:mm aaa')

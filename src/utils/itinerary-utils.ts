@@ -11,16 +11,15 @@ import { getUserProfile } from './supabase-utils'
 
 const ENVOY_URL = 'http://localhost:8080'
 
-const createPlan = async (
+export const createPlan = async (
   supabase: SupabaseClient,
   itinerary_id: number,
-  user_id: string,
-  userInterests: string[],
-  query?: string,
-  location?: string,
-  startTime?: Date,
-  endTime?: Date
+  query: string,
+  location: string,
+  startTime: Date,
+  endTime: Date
 ) => {
+  const profile = await getUserProfile({ supabase })
   console.log('Starting create plan')
   const itineraryConfig = new ItineraryConfigMsg()
   if (query) itineraryConfig.setQuery(query)
@@ -35,7 +34,7 @@ const createPlan = async (
     )
 
   const userContext = new UserContextMsg()
-  userContext.setInterestsList(userInterests)
+  userContext.setInterestsList(profile?.interests ?? [])
 
   const request = new PlanRequest()
   request.setItineraryConfig(itineraryConfig).setUserContext(userContext)
@@ -49,25 +48,23 @@ const createPlan = async (
     console.log('Missing plan')
   }
 
-  console.log(plan)
-  const { data, error } = await supabase.from('plans').insert({
-    user_id,
-    config_id: itinerary_id,
-    activities: plan.plan?.activitiesList,
-  })
+  if (profile) {
+    // Upload profile to DB
+    const { data, error } = await supabase.from('plans').insert({
+      user_id: profile.id,
+      config_id: itinerary_id,
+      activities: plan.plan?.activitiesList,
+    })
 
-  if (error?.message) {
-    console.error(error)
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { 'content-type': 'application/json' },
-    })
-  } else if (!data) {
-    return new Response(JSON.stringify({ error: 'Got Unknown Error' }), {
-      status: 500,
-      headers: { 'content-type': 'application/json' },
-    })
+    if (error?.message) {
+      console.error(error)
+      return { error: error.message }
+    } else if (!data) {
+      return { error: 'Got Unknown Error' }
+    }
   }
+
+  return plan.plan
 }
 
 async function uploadItineraryConfig(
@@ -93,15 +90,9 @@ async function uploadItineraryConfig(
     .maybeSingle()
   if (error?.message) {
     console.error(error)
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { 'content-type': 'application/json' },
-    })
+    return { error: error.message }
   } else if (!data) {
-    return new Response(JSON.stringify({ error: 'Got Unknown Error' }), {
-      status: 500,
-      headers: { 'content-type': 'application/json' },
-    })
+    return { error: 'Got Unknown Error' }
   }
   return data.id
 }
@@ -123,17 +114,7 @@ export async function createItinerary(
     startTime,
     endTime
   )
-  // Create plan async
-  createPlan(
-    supabase,
-    itinerary_id,
-    profile?.id ?? 'guest',
-    profile?.interests ?? [],
-    query ?? '',
-    location,
-    startTime,
-    endTime
-  )
+
   console.log(itinerary_id)
   return itinerary_id
 }

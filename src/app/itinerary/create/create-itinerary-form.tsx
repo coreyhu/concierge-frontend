@@ -31,9 +31,10 @@ import {
   IconChevronDown,
 } from '@tabler/icons-react'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createItinerary } from '@/utils/itinerary-utils'
 import { useRouter } from 'next/navigation'
-import { usePlannerContext } from '../layout'
 
 const createItineraryFormSchema = z.object({
   goal: z.string().min(2, 'This field must be at least 2 characters').max(60, {
@@ -70,18 +71,12 @@ const defaultValues: Partial<CreateItineraryFormValues> = {
 
 export function CreateItineraryForm() {
   const router = useRouter()
-  const { setItineraryFields, itineraryFields } = usePlannerContext()
+  const supabase = createClientComponentClient()
   const [advancedSearch, setAdvancedSearch] = useState(false)
   const form = useForm<CreateItineraryFormValues>({
     resolver: zodResolver(createItineraryFormSchema),
     defaultValues,
   })
-  useEffect(() => {
-    if (itineraryFields?.query) {
-      console.log('rerouting')
-      router.push('/itinerary/plan')
-    }
-  }, [itineraryFields, router])
 
   async function onSubmit(data: CreateItineraryFormValues) {
     const config = {
@@ -113,12 +108,14 @@ export function CreateItineraryForm() {
       config.endTime = endTime
     }
 
-    if (setItineraryFields) {
-      console.log('got to set fn with config', config)
-      setItineraryFields(config)
-    } else {
-      console.error('setItineraryFields is not defined')
-    }
+    const itineraryId = await createItinerary(
+      supabase,
+      config.query,
+      config.location,
+      config.startTime,
+      config.endTime
+    )
+    router.push(`/itinerary/${itineraryId}/plan`)
   }
 
   return (

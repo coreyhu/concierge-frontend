@@ -1,5 +1,4 @@
 import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'
-import { ConciergeBackendClient } from '@/protobuf/SessionServiceClientPb'
 import {
   ItineraryConfigMsg,
   PlanRequest,
@@ -8,21 +7,20 @@ import {
 
 import { SupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { getUserProfile } from './supabase-utils'
+import plan from './example-plan.json'
 
 const ENVOY_URL = 'http://localhost:8080'
 
 export const createPlan = async (
   supabase: SupabaseClient,
-  itinerary_id: number,
   query: string,
-  location: string,
-  startTime: Date,
-  endTime: Date
+  location?: string,
+  startTime?: Date,
+  endTime?: Date
 ) => {
-  const profile = await getUserProfile({ supabase })
   console.log('Starting create plan')
   const itineraryConfig = new ItineraryConfigMsg()
-  if (query) itineraryConfig.setQuery(query)
+  itineraryConfig.setQuery(query)
   if (location) itineraryConfig.setLocation(location)
   if (startTime)
     itineraryConfig.setStartTime(
@@ -33,38 +31,32 @@ export const createPlan = async (
       google_protobuf_timestamp_pb.Timestamp.fromDate(endTime)
     )
 
+  const profile = await getUserProfile({ supabase })
   const userContext = new UserContextMsg()
   userContext.setInterestsList(profile?.interests ?? [])
 
   const request = new PlanRequest()
   request.setItineraryConfig(itineraryConfig).setUserContext(userContext)
 
-  const client = new ConciergeBackendClient(ENVOY_URL)
-  const response = await client.getPlan(request, {})
-  const plan = response.toObject()
+  // const client = new ConciergeBackendClient(ENVOY_URL)
+  // const response = await client.getPlan(request, {})
+  // const plan = response.toObject()
+
   console.log(plan)
 
   if (plan.plan?.activitiesList === null) {
     console.log('Missing plan')
   }
-
-  if (profile) {
-    // Upload profile to DB
-    const { data, error } = await supabase.from('plans').insert({
-      user_id: profile.id,
-      config_id: itinerary_id,
-      activities: plan.plan?.activitiesList,
-    })
-
-    if (error?.message) {
-      console.error(error)
-      return { error: error.message }
-    } else if (!data) {
-      return { error: 'Got Unknown Error' }
-    }
-  }
-
-  return plan.plan
+  return (
+    plan.plan?.activitiesList.map((activity) => {
+      return {
+        name: activity.name,
+        startTime: new Date(activity.start?.seconds ?? 0),
+        endTime: new Date(activity.end?.seconds ?? 0),
+        reasoning: activity.reasoning,
+      }
+    }) || []
+  )
 }
 
 async function uploadItineraryConfig(

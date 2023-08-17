@@ -1,0 +1,154 @@
+{
+    "plan": {
+        "activitiesList": [
+            {
+                "name": "Hiking in the morning",
+                "start": {
+                    "seconds": 1692230160,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692237360,
+                    "nanos": 0
+                },
+                "reasoning": "Start the day with a refreshing hike to enjoy the nature and get some exercise.",
+                "suggestedActivityTypesList": [
+                    "exercise",
+                    "outdoor",
+                    "hiking"
+                ],
+                "searchQuery": "hiking trails near [location]"
+            },
+            {
+                "name": "Breakfast",
+                "start": {
+                    "seconds": 1692255600,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692259200,
+                    "nanos": 0
+                },
+                "reasoning": "Have a delicious breakfast to fuel up for the day.",
+                "suggestedActivityTypesList": [
+                    "food",
+                    "breakfast",
+                    "meal"
+                ],
+                "searchQuery": "breakfast places near [location]"
+            },
+            {
+                "name": "Sightseeing at local landmarks",
+                "start": {
+                    "seconds": 1692262800,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692273600,
+                    "nanos": 0
+                },
+                "reasoning": "Explore the city's famous landmarks and learn about its history and culture.",
+                "suggestedActivityTypesList": [
+                    "tourist attractions",
+                    "landmarks",
+                    "sightseeing"
+                ],
+                "searchQuery": "landmarks in [location]"
+            },
+            {
+                "name": "Lunch",
+                "start": {
+                    "seconds": 1692275400,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692279000,
+                    "nanos": 0
+                },
+                "reasoning": "Take a break and enjoy a delicious lunch.",
+                "suggestedActivityTypesList": [
+                    "food",
+                    "lunch",
+                    "meal"
+                ],
+                "searchQuery": "lunch places near [location]"
+            },
+            {
+                "name": "Biking in the afternoon",
+                "start": {
+                    "seconds": 1692280800,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692288000,
+                    "nanos": 0
+                },
+                "reasoning": "Go for a bike ride to explore the scenic routes and enjoy the outdoors.",
+                "suggestedActivityTypesList": [
+                    "exercise",
+                    "biking",
+                    "outdoor"
+                ],
+                "searchQuery": "bike trails near [location]"
+            },
+            {
+                "name": "Board games and relaxation",
+                "start": {
+                    "seconds": 1692289800,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692297000,
+                    "nanos": 0
+                },
+                "reasoning": "Take some time to unwind and have fun playing board games.",
+                "suggestedActivityTypesList": [
+                    "indoor",
+                    "board games",
+                    "relaxation"
+                ],
+                "searchQuery": "board game cafes near [location]"
+            },
+            {
+                "name": "Dinner",
+                "start": {
+                    "seconds": 1692298800,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692304200,
+                    "nanos": 0
+                },
+                "reasoning": "Enjoy a delicious dinner to end the day on a satisfying note.",
+                "suggestedActivityTypesList": [
+                    "food",
+                    "meal",
+                    "dinner"
+                ],
+                "searchQuery": "dinner places near [location]"
+            },
+            {
+                "name": "Movie night",
+                "start": {
+                    "seconds": 1692306000,
+                    "nanos": 0
+                },
+                "end": {
+                    "seconds": 1692313200,
+                    "nanos": 0
+                },
+                "reasoning": "Relax and unwind with a movie night.",
+                "suggestedActivityTypesList": [
+                    "indoor",
+                    "relaxation",
+                    "movies"
+                ],
+                "searchQuery": "movie theaters near [location]"
+            }
+        ]
+    },
+    "metadata": {
+        "status": 0,
+        "message": ""
+    }
+}

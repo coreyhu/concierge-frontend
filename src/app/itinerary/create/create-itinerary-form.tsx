@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { format, parse } from 'date-fns'
+import { format } from 'date-fns'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
@@ -33,7 +33,6 @@ import {
 
 import { useState } from 'react'
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
-import { createItinerary } from '@/utils/itinerary-utils'
 import { useRouter } from 'next/navigation'
 
 const createItineraryFormSchema = z.object({
@@ -79,15 +78,16 @@ export function CreateItineraryForm() {
   })
 
   async function onSubmit(data: CreateItineraryFormValues) {
-    const config = {
-      query: data.goal || '',
-      location: '',
-      startTime: new Date(Date.now()),
-      endTime: parse('23:59', 'HH:mm', new Date(Date.now())),
-    }
+    // const config = {
+    // query: data.goal,
+    // location: '',
+    // startTime: new Date(Date.now()).toISOString(),
+    // endTime: parse('23:59', 'HH:mm', new Date(Date.now())).toISOString(),
+    // }
+    const params = new URLSearchParams({ query: data.goal })
 
     if (data.location) {
-      config.location = data.location
+      params.append('queryLocation', data.location)
     }
 
     if (data.start_time) {
@@ -96,7 +96,7 @@ export function CreateItineraryForm() {
         .map((elem) => Number(elem))
       const startTime = new Date(data.itinerary_date)
       startTime.setHours(startHour, startMinute)
-      config.startTime = startTime
+      params.append('startTime', startTime.toISOString())
     }
 
     if (data.end_time) {
@@ -105,17 +105,10 @@ export function CreateItineraryForm() {
         .map((elem) => Number(elem))
       const endTime = new Date(data.itinerary_date)
       endTime.setHours(endHour, endMinute)
-      config.endTime = endTime
+      params.append('endTime', endTime.toISOString())
     }
 
-    const itineraryId = await createItinerary(
-      supabase,
-      config.query,
-      config.location,
-      config.startTime,
-      config.endTime
-    )
-    router.push(`/itinerary/${itineraryId}/plan`)
+    router.push(`/itinerary/plan?${params.toString()}`)
   }
 
   return (

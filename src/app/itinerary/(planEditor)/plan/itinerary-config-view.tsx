@@ -1,6 +1,7 @@
 import { H3, Muted } from '@/components/ui/typography'
 import { format } from 'date-fns'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 
 export const ItineraryConfigView = ({
   query,
@@ -20,7 +21,7 @@ export const ItineraryConfigView = ({
       const endTimeFmt = format(endTime, 'h:mm aaa')
       return `${dateFmt} from ${startTimeFmt} to ${endTimeFmt}`
     } else {
-      const fmtString = 'eeee MMMM d at h:mm aaa'
+      const fmtString = 'eeee MMMM d h:mm aaa'
       if (startTime) {
         const startTimeFmt = format(startTime, fmtString)
         return `Starting ${startTimeFmt}`
@@ -33,19 +34,19 @@ export const ItineraryConfigView = ({
   }
 
   return (
-    <div className="flex flex-row space-x-2">
-      <div className="flex flex-col text-right">
-        <H3>{query}</H3>
-        {(startTime || endTime) && (
-          <Muted>{renderTime(startTime, endTime)}</Muted>
-        )}
-        {location && <Muted>{location}</Muted>}
-      </div>
-      <div className="flex flex-col space-y-1">
+    <Card className="sticky top-20 h-fit">
+      <CardContent className="flex flex-row items-center justify-between py-2">
+        <div className="flex flex-col">
+          <H3>{query}</H3>
+          {(startTime || endTime) && (
+            <Muted>{renderTime(startTime, endTime)}</Muted>
+          )}
+          {location && <Muted>{location}</Muted>}
+        </div>
         <Button size="sm" variant="outline">
           Edit
         </Button>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }

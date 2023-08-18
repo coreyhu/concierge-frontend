@@ -17,8 +17,8 @@ type Message = {
 export default function PlanFeedback() {
   const [messages, setMessages] = useState<Message[]>([])
   return (
-    <div className="sticky bottom-0 z-30 h-fit w-full place-self-end md:bottom-4">
-      <div className="flex flex-col px-2 drop-shadow-md">
+    <div className="sticky bottom-4 z-30 h-fit w-full place-self-end">
+      <div className="flex flex-col drop-shadow-md">
         <Card>
           <CardHeader className="pt-3 md:p-6">
             <div className="text-md scroll-m-20 font-semibold tracking-tight md:mb-2 md:text-xl">
@@ -27,7 +27,7 @@ export default function PlanFeedback() {
             <Separator />
           </CardHeader>
           <CardContent>
-            <ScrollArea className="h-[10vh] md:h-[30vh]">
+            <ScrollArea className="h-[10vh] max-h-[50%] md:h-[30vh]">
               <div className="space-y-1">
                 {messages.length > 0 ? (
                   messages.map((message: Message, index: number) => (

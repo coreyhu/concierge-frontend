@@ -46,9 +46,12 @@ export default function PlanView({
     ))
   }
   return (
-    <div className="flex flex-col">
-      <H4>Proposed Agenda</H4>
-      {contents}
+    <div className="row-span-2 flex w-full flex-col px-2">
+      <H4 className="mb-2">Proposed Agenda</H4>
+
+      <div className="mx-3 rounded-md border md:mx-0">
+        <div className="space-y-2 p-4">{contents}</div>
+      </div>
     </div>
   )
 }

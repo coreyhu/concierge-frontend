@@ -9,7 +9,7 @@ export const ItineraryConfigView = ({
   endTime,
 }: {
   query: string
-  location: string
+  location?: string
   startTime?: Date
   endTime?: Date
 }) => {
@@ -39,7 +39,7 @@ export const ItineraryConfigView = ({
         {(startTime || endTime) && (
           <Muted>{renderTime(startTime, endTime)}</Muted>
         )}
-        <Muted>{location}</Muted>
+        {location && <Muted>{location}</Muted>}
       </div>
       <div className="flex flex-col space-y-1">
         <Button size="sm" variant="outline">

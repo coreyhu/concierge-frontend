@@ -1,6 +1,7 @@
 import { parseISO } from 'date-fns'
 import PlanFeedback from './plan-feedback'
 import PlanView from './plan-view'
+import { ItineraryConfigView } from '@/components/plan/itinerary-config-view'
 
 export default async function PlanPage({
   params,
@@ -26,14 +27,22 @@ export default async function PlanPage({
     : undefined
 
   return (
-    <div className="flex w-full flex-row flex-wrap justify-between">
-      <PlanFeedback />
-      <PlanView
-        query={query}
-        queryLocation={queryLocation}
-        startTime={startTime}
-        endTime={endTime}
-      />
+    <div className="relative">
+      <div className="relative grid w-full grid-cols-1 justify-items-stretch gap-y-4 md:grid-cols-2">
+        <ItineraryConfigView
+          query={query}
+          location={queryLocation}
+          startTime={startTime}
+          endTime={endTime}
+        />
+        <PlanView
+          query={query}
+          queryLocation={queryLocation}
+          startTime={startTime}
+          endTime={endTime}
+        />
+        <PlanFeedback />
+      </div>
     </div>
   )
 }

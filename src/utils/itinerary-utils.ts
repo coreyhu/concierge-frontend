@@ -8,6 +8,7 @@ import {
 import { SupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { getUserProfile } from './supabase-utils'
 import plan from './example-plan.json'
+// import { ConciergeBackendClient } from '@/protobuf/SessionServiceClientPb'
 
 const ENVOY_URL = 'http://localhost:8080'
 

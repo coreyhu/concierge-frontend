@@ -11,18 +11,24 @@ export default function PlanLayout(props: {
   const segment = useSelectedLayoutSegment()
 
   return (
-    <section className="m-auto w-4/5">
-      <header className="flex flex-row items-center justify-center">
+    <section className="m-auto w-11/12 lg:w-4/5">
+      <header className="flex flex-row items-center justify-between">
         <div className="mb-4 flex w-full flex-row flex-wrap items-center justify-between space-y-2">
           <H1>
             Create <br /> Your Plan
           </H1>
         </div>
-        <Tabs defaultValue={segment || 'plan'} className="w-full">
-          <TabsList className="grid w-[400px] grid-cols-3">
-            <TabsTrigger value="plan">Plan</TabsTrigger>
-            <TabsTrigger value="activities">Activities</TabsTrigger>
-            <TabsTrigger value="confirm">Confirm</TabsTrigger>
+        <Tabs defaultValue={segment || 'plan'} className="w-fit">
+          <TabsList className="grid w-max grid-cols-3">
+            <TabsTrigger disabled value="plan">
+              Plan
+            </TabsTrigger>
+            <TabsTrigger disabled value="activities">
+              Activities
+            </TabsTrigger>
+            <TabsTrigger disabled value="confirm">
+              Confirm
+            </TabsTrigger>
           </TabsList>
         </Tabs>
       </header>

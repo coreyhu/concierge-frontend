@@ -18,13 +18,16 @@ export function ActivityCard({ activity }: { activity: ActivityBlockType }) {
 
   return (
     <Card>
-      {/* <CardHeader></CardHeader> */}
-      <CardContent className="grid w-full grid-cols-3 gap-x-4 p-4">
-        <span className="col-span-1 text-right font-bold">{timeString}</span>
-        <div className="col-span-2">
-          <span className="font-bold">{activity.name}</span>
-          <p className="mt-1">{activity.reasoning}</p>
-        </div>
+      <CardHeader className="grid grid-cols-3 gap-x-4 space-y-0">
+        <span className="font-base col-span-3 text-sm md:col-span-1 md:text-base">
+          {timeString}
+        </span>
+        <span className="col-span-2 text-base font-bold">{activity.name}</span>
+      </CardHeader>
+      <CardContent className="grid grid-cols-3 gap-x-4">
+        <span className="col-start-1 col-end-4 md:col-start-2">
+          {activity.reasoning}
+        </span>
       </CardContent>
       {/* <CardFooter></CardFooter> */}
     </Card>

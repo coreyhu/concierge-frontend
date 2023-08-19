@@ -35,7 +35,7 @@ export const ItineraryConfigView = ({
 
   return (
     <Card className="sticky top-20 h-fit">
-      <CardContent className="flex flex-row items-center justify-between py-2">
+      <CardContent className="flex flex-row items-center justify-between p-4">
         <div className="flex flex-col">
           <H3>{query}</H3>
           {(startTime || endTime) && (

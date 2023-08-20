@@ -63,7 +63,7 @@ export default function PlanFeedback() {
 
                 event.currentTarget.message.value = ''
               }}
-              className="flex w-full items-center space-x-2"
+              className="flex w-full items-end space-x-2"
             >
               <Textarea
                 id="message"

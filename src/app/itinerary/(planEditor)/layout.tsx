@@ -4,10 +4,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { H1 } from '@/components/ui/typography'
 import { useSelectedLayoutSegment } from 'next/navigation'
 
-export default function PlanLayout(props: {
-  params: { id: string }
-  children: React.ReactNode
-}) {
+export default function PlanLayout(props: { children: React.ReactNode }) {
   const segment = useSelectedLayoutSegment()
 
   return (

@@ -2,12 +2,11 @@ import { parseISO } from 'date-fns'
 import PlanFeedback from './plan-feedback'
 import PlanView from './plan-view'
 import { ItineraryConfigView } from '@/app/itinerary/(planEditor)/plan/itinerary-config-view'
+import { Button } from '@/components/ui/button'
 
 export default async function PlanPage({
-  params,
   searchParams,
 }: {
-  params: { id: string }
   searchParams: {
     query: string
     queryLocation?: string
@@ -42,6 +41,7 @@ export default async function PlanPage({
           endTime={endTime}
         />
         <PlanFeedback />
+        <Button className="col-span-1 col-start-2">Confirm</Button>
       </div>
     </div>
   )

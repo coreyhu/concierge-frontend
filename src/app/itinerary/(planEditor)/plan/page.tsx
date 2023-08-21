@@ -41,7 +41,7 @@ export default async function PlanPage({
           endTime={endTime}
         />
         <PlanFeedback />
-        <Button className="sticky bottom-2 col-span-1 md:col-start-2">
+        <Button className="sticky bottom-4 col-span-1 md:col-start-2">
           Confirm
         </Button>
       </div>

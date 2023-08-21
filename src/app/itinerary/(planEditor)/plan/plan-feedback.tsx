@@ -17,7 +17,7 @@ type Message = {
 export default function PlanFeedback() {
   const [messages, setMessages] = useState<Message[]>([])
   return (
-    <div className="sticky bottom-4 z-30 h-fit w-full place-self-end">
+    <div className="sticky bottom-14 z-30 h-fit w-full place-self-end">
       <div className="flex flex-col drop-shadow-md">
         <Card>
           <CardHeader className="pt-3 md:p-6">

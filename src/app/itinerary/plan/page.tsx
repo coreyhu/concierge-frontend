@@ -102,10 +102,7 @@ export default function PlanPage({
             startTime={startTime}
             endTime={endTime}
             plan={plan}
-            nextTab={() => {
-              console.log('set next tab')
-              setActiveTab('activities')
-            }}
+            nextTab={() => handleTabChange('activities')}
           />
         </TabsContent>
         <TabsContent value="activities">

@@ -1,6 +1,7 @@
 'use client'
 
 import PlanActivitiesComponent from '@/components/plan-components/plan/plan-component'
+import ActivitiesComponent from '@/components/plan-components/activities/activities-component'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { H1 } from '@/components/ui/typography'
 import { ActivityBlockType } from '@/types/itinerary'
@@ -8,8 +9,9 @@ import { createPlan } from '@/utils/itinerary-utils'
 import { TabsContent } from '@radix-ui/react-tabs'
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 import { parseISO } from 'date-fns'
-import { useSelectedLayoutSegment } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import ConfirmComponent from '@/components/plan-components/confirm/confirm-component'
+import { usePathname, useRouter } from 'next/navigation'
 
 export default function PlanPage({
   searchParams,
@@ -19,29 +21,11 @@ export default function PlanPage({
     queryLocation?: string
     startTime?: string
     endTime?: string
+    tab?: string
   }
 }) {
-  const segment = useSelectedLayoutSegment()
-  // const [query, setQuery] = useState<string>(searchParams.query)
-  // const [queryLocation, setQueryLocation] = useState<string>(
-  //   searchParams.queryLocation || ''
-  // )
-  // const [startTime, setStartTime] = useState<Date>()
-  // const [endTime, setEndTime] = useState<Date>()
-
-  // const query = searchParams.query
-  // const queryLocation = searchParams.queryLocation
-  // const queryLocation = searchParams.queryLocation
-  // Should I run plan here?
-  // useEffect(() => {
-  //   console.log('Running set params')
-  //   setStartTime(
-  //     searchParams.startTime ? parseISO(searchParams.startTime) : undefined
-  //   )
-  //   setEndTime(
-  //     searchParams.endTime ? parseISO(searchParams.endTime) : undefined
-  //   )
-  // }, [searchParams.startTime, searchParams.endTime])
+  const router = useRouter()
+  const pathname = usePathname()
 
   const query = searchParams.query
   const queryLocation = searchParams.queryLocation
@@ -52,6 +36,7 @@ export default function PlanPage({
     ? parseISO(searchParams.endTime)
     : undefined
   const [plan, setPlan] = useState<ActivityBlockType[]>([])
+  const [activeTab, setActiveTab] = useState<string>(searchParams.tab || 'plan')
 
   useEffect(() => {
     const getPlan = async () => {
@@ -72,15 +57,37 @@ export default function PlanPage({
     }
   }, [])
 
+  const handleTabChange = (value: string) => {
+    // Update state when tab is clicked on Tabs and update the URL query parameter
+    const current = new URLSearchParams(searchParams)
+
+    // update the URL query parameter
+    current.set('tab', value)
+
+    const search = current.toString()
+    const queryParams = search ? `?${search}` : ''
+    router.push(`${pathname}${queryParams}`)
+  }
+
+  useEffect(() => {
+    // Triggered with URL change. If the URL query parameter changes, update active tab
+    if (searchParams.tab) {
+      setActiveTab(searchParams.tab)
+    }
+  }, [searchParams.tab])
+
   return (
     <section className="m-auto w-11/12 lg:w-4/5">
-      <Tabs defaultValue={segment || 'plan'} className="w-fit">
-        <header className="flex flex-row items-center justify-between">
-          <div className="mb-4 flex w-full flex-row flex-wrap items-center justify-between space-y-2">
-            <H1>
-              Create <br /> Your Plan
-            </H1>
-          </div>
+      <Tabs
+        value={activeTab}
+        defaultValue="plan"
+        onValueChange={(value) => handleTabChange(value)}
+        className="w-full"
+      >
+        <header className="mb-4 flex flex-row items-center justify-between">
+          <H1>
+            Create <br /> Your Plan
+          </H1>
           <TabsList className="grid w-max grid-cols-3">
             <TabsTrigger value="plan">Plan</TabsTrigger>
             <TabsTrigger value="activities">Activities</TabsTrigger>
@@ -95,12 +102,19 @@ export default function PlanPage({
             startTime={startTime}
             endTime={endTime}
             plan={plan}
+            nextTab={() => {
+              console.log('set next tab')
+              setActiveTab('activities')
+            }}
           />
         </TabsContent>
-        <TabsContent value="activities"></TabsContent>
-        <TabsContent value="confirm"></TabsContent>
+        <TabsContent value="activities">
+          <ActivitiesComponent plan={plan} />
+        </TabsContent>
+        <TabsContent value="confirm">
+          <ConfirmComponent />
+        </TabsContent>
       </Tabs>
-      {/* {props.children} */}
     </section>
   )
 }

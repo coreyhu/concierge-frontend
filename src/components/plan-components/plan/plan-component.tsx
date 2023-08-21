@@ -10,28 +10,31 @@ export default function PlanActivitiesComponent({
   startTime,
   endTime,
   plan,
+  nextTab,
 }: {
   query: string
   queryLocation?: string
   startTime?: Date
   endTime?: Date
   plan: ActivityBlockType[]
+  nextTab: () => void
 }) {
   return (
-    <div>
-      <div className="relative grid w-full grid-cols-1 justify-items-stretch gap-4 md:grid-cols-2">
-        <ItineraryConfigView
-          query={query}
-          location={queryLocation}
-          startTime={startTime}
-          endTime={endTime}
-        />
-        <PlanView plan={plan} />
-        <PlanFeedback />
-        <Button className="sticky bottom-4 col-span-1 md:col-start-2">
-          Confirm
-        </Button>
-      </div>
+    <div className="relative grid w-full grid-cols-1 justify-items-stretch gap-4 md:grid-cols-2">
+      <ItineraryConfigView
+        query={query}
+        location={queryLocation}
+        startTime={startTime}
+        endTime={endTime}
+      />
+      <PlanView plan={plan} />
+      <PlanFeedback />
+      <Button
+        onClick={nextTab}
+        className="sticky bottom-4 col-span-1 md:col-start-2"
+      >
+        Continue
+      </Button>
     </div>
   )
 }

@@ -8,9 +8,29 @@ import {
 import { SupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { getUserProfile } from './supabase-utils'
 import plan from './example-plan.json'
+import { format } from 'date-fns'
 // import { ConciergeBackendClient } from '@/protobuf/SessionServiceClientPb'
 
 const ENVOY_URL = 'http://localhost:8080'
+
+export function renderStartEndTime(startTime?: Date, endTime?: Date) {
+  if (startTime && endTime) {
+    const dateFmt = format(startTime, 'eeee MMMM d')
+    const startTimeFmt = format(startTime, 'h:mm aaa')
+    const endTimeFmt = format(endTime, 'h:mm aaa')
+    return `${dateFmt} from ${startTimeFmt} to ${endTimeFmt}`
+  } else {
+    const fmtString = 'eeee MMMM d h:mm aaa'
+    if (startTime) {
+      const startTimeFmt = format(startTime, fmtString)
+      return `Starting ${startTimeFmt}`
+    } else if (endTime) {
+      const endTimeFmt = format(endTime, fmtString)
+      return `Ending ${endTimeFmt}`
+    }
+  }
+  return null
+}
 
 export const createPlan = async (
   supabase: SupabaseClient,

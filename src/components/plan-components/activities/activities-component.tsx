@@ -1,39 +1,32 @@
-import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent } from '@/components/ui/tabs'
+'use client'
 import { ActivityBlockType } from '@/types/itinerary'
-import { TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useState } from 'react'
+import PlaceSearchResults from './place-search-results'
+import ActivitySelector from './activity-selector'
 
 export default function ActivtiesComponent({
   plan,
 }: {
   plan: ActivityBlockType[]
 }) {
-  // const [currentActivityBlock, setCurrentActivityBlock] =
-  //   useState<ActivityBlockType | null>(null)
-  // useEffect(() => {
-  //   if (plan.length > 0) {
-  //     setCurrentActivityBlock(plan[0])
-  //   }
-  // }, [plan])
+  const [selectedActivityIdx, setSelectedActivityIdx] = useState(0)
+
+  const activity = plan[selectedActivityIdx]
+
+  if (!plan || plan.length === 0) {
+    return <div>Loading...</div>
+  }
 
   return (
-    <div className="relative grid w-full grid-cols-1 justify-items-stretch gap-4 md:grid-cols-2">
-      <Tabs orientation="vertical" defaultValue="0" className="w-full">
-        <TabsList className="grid w-max grid-cols-3">
-          {plan &&
-            plan.map((activityBlock, index) => (
-              <TabsTrigger key={index} value={activityBlock.name}>
-                {activityBlock.name}
-              </TabsTrigger>
-            ))}
-        </TabsList>
-
-        <TabsContent value=""></TabsContent>
-      </Tabs>
-
-      <Button className="sticky bottom-4 col-span-1 md:col-start-2">
-        Continue
-      </Button>
+    <div className="flex flex-wrap gap-x-8 gap-y-4 lg:flex-row">
+      <ActivitySelector
+        plan={plan}
+        selectedActivityIdx={selectedActivityIdx}
+        setSelectedActivityIdx={setSelectedActivityIdx}
+      />
+      <div className="flex-1 lg:max-w-2xl">
+        <PlaceSearchResults activityBlock={activity} />
+      </div>
     </div>
   )
 }

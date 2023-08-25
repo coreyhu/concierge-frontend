@@ -3,7 +3,7 @@
 import PlanActivitiesComponent from '@/components/plan-components/plan/plan-component'
 import ActivitiesComponent from '@/components/plan-components/activities/activities-component'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { H1 } from '@/components/ui/typography'
+import { H1, H3 } from '@/components/ui/typography'
 import { ActivityBlockType } from '@/types/itinerary'
 import { createPlan } from '@/utils/itinerary-utils'
 import { TabsContent } from '@radix-ui/react-tabs'
@@ -12,6 +12,25 @@ import { parseISO } from 'date-fns'
 import { useEffect, useState } from 'react'
 import ConfirmComponent from '@/components/plan-components/confirm/confirm-component'
 import { usePathname, useRouter } from 'next/navigation'
+
+interface titlesType {
+  [key: string]: { title: JSX.Element; subtitle?: JSX.Element }
+}
+
+const titles: titlesType = {
+  plan: {
+    title: (
+      <>
+        Create <br /> Your Plan
+      </>
+    ),
+  },
+  activities: {
+    title: <>Find Activities</>,
+    subtitle: <>Near Santa Clara, CA</>,
+  },
+  confirm: { title: <>Confirm</> },
+}
 
 export default function PlanPage({
   searchParams,
@@ -85,9 +104,14 @@ export default function PlanPage({
         className="w-full"
       >
         <header className="mb-4 flex flex-row items-center justify-between">
-          <H1>
-            Create <br /> Your Plan
-          </H1>
+          <div>
+            <H1>{titles[activeTab].title}</H1>
+            {titles[activeTab].subtitle && (
+              <H3 className="text-muted-foreground">
+                {titles[activeTab].subtitle}
+              </H3>
+            )}
+          </div>
           <TabsList className="grid w-max grid-cols-3">
             <TabsTrigger value="plan">Plan</TabsTrigger>
             <TabsTrigger value="activities">Activities</TabsTrigger>

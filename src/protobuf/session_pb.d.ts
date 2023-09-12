@@ -398,6 +398,146 @@ export namespace PlaceResponse {
   }
 }
 
+export class GeocodeRequest extends jspb.Message {
+  getInput(): string
+  setInput(value: string): GeocodeRequest
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): GeocodeRequest.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: GeocodeRequest
+  ): GeocodeRequest.AsObject
+  static serializeBinaryToWriter(
+    message: GeocodeRequest,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): GeocodeRequest
+  static deserializeBinaryFromReader(
+    message: GeocodeRequest,
+    reader: jspb.BinaryReader
+  ): GeocodeRequest
+}
+
+export namespace GeocodeRequest {
+  export type AsObject = {
+    input: string
+  }
+}
+
+export class GeocodeResponse extends jspb.Message {
+  getLatitude(): number
+  setLatitude(value: number): GeocodeResponse
+
+  getLongitude(): number
+  setLongitude(value: number): GeocodeResponse
+
+  getMetadata(): ResponseMetadata | undefined
+  setMetadata(value?: ResponseMetadata): GeocodeResponse
+  hasMetadata(): boolean
+  clearMetadata(): GeocodeResponse
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): GeocodeResponse.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: GeocodeResponse
+  ): GeocodeResponse.AsObject
+  static serializeBinaryToWriter(
+    message: GeocodeResponse,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): GeocodeResponse
+  static deserializeBinaryFromReader(
+    message: GeocodeResponse,
+    reader: jspb.BinaryReader
+  ): GeocodeResponse
+}
+
+export namespace GeocodeResponse {
+  export type AsObject = {
+    latitude: number
+    longitude: number
+    metadata?: ResponseMetadata.AsObject
+  }
+}
+
+export class ReverseGeocodeRequest extends jspb.Message {
+  getLatitude(): number
+  setLatitude(value: number): ReverseGeocodeRequest
+
+  getLongitude(): number
+  setLongitude(value: number): ReverseGeocodeRequest
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): ReverseGeocodeRequest.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: ReverseGeocodeRequest
+  ): ReverseGeocodeRequest.AsObject
+  static serializeBinaryToWriter(
+    message: ReverseGeocodeRequest,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): ReverseGeocodeRequest
+  static deserializeBinaryFromReader(
+    message: ReverseGeocodeRequest,
+    reader: jspb.BinaryReader
+  ): ReverseGeocodeRequest
+}
+
+export namespace ReverseGeocodeRequest {
+  export type AsObject = {
+    latitude: number
+    longitude: number
+  }
+}
+
+export class ReverseGeocodeResponse extends jspb.Message {
+  getAddress(): string
+  setAddress(value: string): ReverseGeocodeResponse
+
+  getCity(): string
+  setCity(value: string): ReverseGeocodeResponse
+
+  getState(): string
+  setState(value: string): ReverseGeocodeResponse
+
+  getCountry(): string
+  setCountry(value: string): ReverseGeocodeResponse
+
+  getMetadata(): ResponseMetadata | undefined
+  setMetadata(value?: ResponseMetadata): ReverseGeocodeResponse
+  hasMetadata(): boolean
+  clearMetadata(): ReverseGeocodeResponse
+
+  serializeBinary(): Uint8Array
+  toObject(includeInstance?: boolean): ReverseGeocodeResponse.AsObject
+  static toObject(
+    includeInstance: boolean,
+    msg: ReverseGeocodeResponse
+  ): ReverseGeocodeResponse.AsObject
+  static serializeBinaryToWriter(
+    message: ReverseGeocodeResponse,
+    writer: jspb.BinaryWriter
+  ): void
+  static deserializeBinary(bytes: Uint8Array): ReverseGeocodeResponse
+  static deserializeBinaryFromReader(
+    message: ReverseGeocodeResponse,
+    reader: jspb.BinaryReader
+  ): ReverseGeocodeResponse
+}
+
+export namespace ReverseGeocodeResponse {
+  export type AsObject = {
+    address: string
+    city: string
+    state: string
+    country: string
+    metadata?: ResponseMetadata.AsObject
+  }
+}
+
 export enum StatusCode {
   SUCCESS = 0,
   FAILED = 1,

@@ -7,7 +7,7 @@ import {
 
 import { SupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { getUserProfile } from './supabase-utils'
-import plan from './example-plan.json'
+import plan from './example-plan.json' // TODO: this is mock plan, remove this later
 import { format } from 'date-fns'
 // import { ConciergeBackendClient } from '@/protobuf/SessionServiceClientPb'
 
@@ -59,11 +59,10 @@ export const createPlan = async (
   const request = new PlanRequest()
   request.setItineraryConfig(itineraryConfig).setUserContext(userContext)
 
+  // TODO: uncomment this to use the real backend
   // const client = new ConciergeBackendClient(ENVOY_URL)
   // const response = await client.getPlan(request, {})
   // const plan = response.toObject()
-
-  console.log(plan)
 
   if (plan.plan?.activitiesList === null) {
     console.log('Missing plan')
@@ -78,56 +77,4 @@ export const createPlan = async (
       }
     }) || []
   )
-}
-
-async function uploadItineraryConfig(
-  supabase: SupabaseClient,
-  user_id: string,
-  query: string,
-  location?: string,
-  startTime?: Date,
-  endTime?: Date
-) {
-  console.log('Uploading itinerary config')
-
-  const { data, error } = await supabase
-    .from('itinerary_configs')
-    .insert({
-      query: query,
-      user_id: user_id,
-      location: location,
-      start_time: startTime,
-      end_time: endTime,
-    })
-    .select('id')
-    .maybeSingle()
-  if (error?.message) {
-    console.error(error)
-    return { error: error.message }
-  } else if (!data) {
-    return { error: 'Got Unknown Error' }
-  }
-  return data.id
-}
-
-export async function createItinerary(
-  supabase: SupabaseClient,
-  query?: string,
-  location?: string,
-  startTime?: Date,
-  endTime?: Date
-) {
-  const profile = await getUserProfile({ supabase })
-
-  const itinerary_id = await uploadItineraryConfig(
-    supabase,
-    profile?.id ?? 'guest',
-    query ?? '',
-    location,
-    startTime,
-    endTime
-  )
-
-  console.log(itinerary_id)
-  return itinerary_id
 }

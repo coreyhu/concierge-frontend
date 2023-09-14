@@ -216,6 +216,7 @@ export function CreateItineraryForm() {
                 </FormItem>
               )}
             />
+
             <FormField
               control={form.control}
               name="start_time"

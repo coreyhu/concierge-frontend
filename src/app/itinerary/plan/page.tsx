@@ -12,6 +12,7 @@ import { parseISO } from 'date-fns'
 import { useEffect, useState } from 'react'
 import ConfirmComponent from '@/components/plan-components/confirm/confirm-component'
 import { usePathname, useRouter } from 'next/navigation'
+import LocationSubtitle from '@/components/plan-components/activities/location-subtitle'
 
 interface titlesType {
   [key: string]: { title: JSX.Element; subtitle?: JSX.Element }
@@ -45,7 +46,9 @@ export default function PlanPage({
 }) {
   const router = useRouter()
   const pathname = usePathname()
+  const [activeTab, setActiveTab] = useState<string>(searchParams.tab || 'plan')
 
+  // Get itinerary config search params from URL
   const query = searchParams.query
   const queryLocation = searchParams.queryLocation
   const startTime = searchParams.startTime
@@ -54,9 +57,9 @@ export default function PlanPage({
   const endTime = searchParams.endTime
     ? parseISO(searchParams.endTime)
     : undefined
-  const [plan, setPlan] = useState<ActivityBlockType[]>([])
-  const [activeTab, setActiveTab] = useState<string>(searchParams.tab || 'plan')
 
+  // Generate plan from itinerary config
+  const [plan, setPlan] = useState<ActivityBlockType[]>([])
   useEffect(() => {
     const getPlan = async () => {
       const supabase = createClientComponentClient()
@@ -74,6 +77,37 @@ export default function PlanPage({
     if (query) {
       getPlan()
     }
+  }, [])
+
+  // Get user's location
+  const [userPosition, setUserPosition] = useState<string>('Somewhere')
+  useEffect(() => {
+    const helper = async () => {
+      let tryPos = false
+      if (navigator.permissions && navigator.permissions.query) {
+        const result = await navigator.permissions.query({
+          name: 'geolocation',
+        })
+        if (result.state === 'granted' || result.state === 'prompt') {
+          tryPos = true
+        }
+      } else if (navigator.geolocation) {
+        tryPos = true
+      }
+      if (tryPos) {
+        navigator.geolocation.getCurrentPosition(
+          async (g: GeolocationPosition) => {
+            setUserPosition(
+              await LocationSubtitle({
+                lat: g.coords.latitude,
+                lng: g.coords.longitude,
+              })
+            )
+          }
+        )
+      }
+    }
+    helper()
   }, [])
 
   const handleTabChange = (value: string) => {
@@ -108,7 +142,11 @@ export default function PlanPage({
             <H1>{titles[activeTab].title}</H1>
             {titles[activeTab].subtitle && (
               <H3 className="text-muted-foreground">
-                {titles[activeTab].subtitle}
+                {activeTab == 'activities' ? (
+                  <>Near {userPosition}</>
+                ) : (
+                  titles[activeTab].subtitle
+                )}
               </H3>
             )}
           </div>

@@ -2372,9 +2372,6 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
       obj = {
         place:
           (f = msg.getPlace()) && proto.PlaceMsg.toObject(includeInstance, f),
-        activity:
-          (f = msg.getActivity()) &&
-          proto.ActivityBlockMsg.toObject(includeInstance, f),
         metadata:
           (f = msg.getMetadata()) &&
           proto.ResponseMetadata.toObject(includeInstance, f),
@@ -2417,14 +2414,6 @@ proto.PlaceResponse.deserializeBinaryFromReader = function (msg, reader) {
         reader.readMessage(value, proto.PlaceMsg.deserializeBinaryFromReader)
         msg.setPlace(value)
         break
-      case 2:
-        var value = new proto.ActivityBlockMsg()
-        reader.readMessage(
-          value,
-          proto.ActivityBlockMsg.deserializeBinaryFromReader
-        )
-        msg.setActivity(value)
-        break
       case 3:
         var value = new proto.ResponseMetadata()
         reader.readMessage(
@@ -2464,10 +2453,6 @@ proto.PlaceResponse.serializeBinaryToWriter = function (message, writer) {
   if (f != null) {
     writer.writeMessage(1, f, proto.PlaceMsg.serializeBinaryToWriter)
   }
-  f = message.getActivity()
-  if (f != null) {
-    writer.writeMessage(2, f, proto.ActivityBlockMsg.serializeBinaryToWriter)
-  }
   f = message.getMetadata()
   if (f != null) {
     writer.writeMessage(3, f, proto.ResponseMetadata.serializeBinaryToWriter)
@@ -2506,40 +2491,6 @@ proto.PlaceResponse.prototype.clearPlace = function () {
  */
 proto.PlaceResponse.prototype.hasPlace = function () {
   return jspb.Message.getField(this, 1) != null
-}
-
-/**
- * optional ActivityBlockMsg activity = 2;
- * @return {?proto.ActivityBlockMsg}
- */
-proto.PlaceResponse.prototype.getActivity = function () {
-  return /** @type{?proto.ActivityBlockMsg} */ (
-    jspb.Message.getWrapperField(this, proto.ActivityBlockMsg, 2)
-  )
-}
-
-/**
- * @param {?proto.ActivityBlockMsg|undefined} value
- * @return {!proto.PlaceResponse} returns this
- */
-proto.PlaceResponse.prototype.setActivity = function (value) {
-  return jspb.Message.setWrapperField(this, 2, value)
-}
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.PlaceResponse} returns this
- */
-proto.PlaceResponse.prototype.clearActivity = function () {
-  return this.setActivity(undefined)
-}
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.PlaceResponse.prototype.hasActivity = function () {
-  return jspb.Message.getField(this, 2) != null
 }
 
 /**

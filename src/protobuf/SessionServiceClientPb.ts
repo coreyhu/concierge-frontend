@@ -88,6 +88,29 @@ export class ConciergeBackendClient {
     )
   }
 
+  methodDescriptorGetPlace = new grpcWeb.MethodDescriptor(
+    '/ConciergeBackend/GetPlace',
+    grpcWeb.MethodType.SERVER_STREAMING,
+    protobuf_session_pb.PlaceRequest,
+    protobuf_session_pb.PlaceResponse,
+    (request: protobuf_session_pb.PlaceRequest) => {
+      return request.serializeBinary()
+    },
+    protobuf_session_pb.PlaceResponse.deserializeBinary
+  )
+
+  getPlace(
+    request: protobuf_session_pb.PlaceRequest,
+    metadata?: grpcWeb.Metadata
+  ): grpcWeb.ClientReadableStream<protobuf_session_pb.PlaceResponse> {
+    return this.client_.serverStreaming(
+      this.hostname_ + '/ConciergeBackend/GetPlace',
+      request,
+      metadata || {},
+      this.methodDescriptorGetPlace
+    )
+  }
+
   methodDescriptorGeocode = new grpcWeb.MethodDescriptor(
     '/ConciergeBackend/Geocode',
     grpcWeb.MethodType.UNARY,

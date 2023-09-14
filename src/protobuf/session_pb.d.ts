@@ -363,11 +363,6 @@ export class PlaceResponse extends jspb.Message {
   hasPlace(): boolean
   clearPlace(): PlaceResponse
 
-  getActivity(): ActivityBlockMsg | undefined
-  setActivity(value?: ActivityBlockMsg): PlaceResponse
-  hasActivity(): boolean
-  clearActivity(): PlaceResponse
-
   getMetadata(): ResponseMetadata | undefined
   setMetadata(value?: ResponseMetadata): PlaceResponse
   hasMetadata(): boolean
@@ -393,7 +388,6 @@ export class PlaceResponse extends jspb.Message {
 export namespace PlaceResponse {
   export type AsObject = {
     place?: PlaceMsg.AsObject
-    activity?: ActivityBlockMsg.AsObject
     metadata?: ResponseMetadata.AsObject
   }
 }

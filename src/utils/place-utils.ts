@@ -2,6 +2,7 @@ import { Timestamp } from 'google-protobuf/google/protobuf/timestamp_pb'
 import {
   ActivityBlockMsg,
   GeocodeRequest,
+  PlaceMsg,
   PlaceRequest,
   ReverseGeocodeRequest,
 } from '@/protobuf/session_pb'
@@ -29,12 +30,13 @@ export const reverseGeocodePosition = async (lat: number, lng: number) => {
   return response.toObject()
 }
 
-export const getPlaces = async (
+export async function getPlace(
   activityBlock: ActivityBlockType,
   startingLat: number,
   startingLng: number,
-  searchRadius: number = 20
-) => {
+  searchRadius: number,
+  placeResponseCallback: (place: PlaceMsg.AsObject) => void
+) {
   const request = new PlaceRequest()
   const activityMsg = new ActivityBlockMsg()
 
@@ -49,6 +51,7 @@ export const getPlaces = async (
     .setReasoning(activityBlock.reasoning)
     .setStart(startTS)
     .setEnd(endTS)
+    .setSearchQuery(activityBlock.searchQuery)
 
   request
     .setActivityBlock(activityMsg)
@@ -57,10 +60,14 @@ export const getPlaces = async (
     .setSearchRadius(searchRadius)
 
   const client = new ConciergeBackendClient(ENVOY_URL)
-  const stream = await client.getPlace(request, {})
+  console.log('creating request')
+  const stream = client.getPlace(request)
 
+  const results: PlaceMsg.AsObject[] = []
   stream.on('data', function (response) {
-    return response.getPlace()?.toObject()
+    console.log(response)
+    const place = response.getPlace()
+    if (place) placeResponseCallback(place.toObject())
   })
   stream.on('status', function (status) {
     console.log(status.code)
@@ -71,4 +78,6 @@ export const getPlaces = async (
     // stream end signal
     console.log('stream end signal')
   })
+  // stream.cancel()
+  return results
 }

@@ -12,6 +12,7 @@ export type ActivityBlockType = {
   startTime: Date
   endTime: Date
   reasoning: string
+  searchQuery: string
 }
 
 export type PlanContextType = {

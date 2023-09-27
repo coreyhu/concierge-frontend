@@ -80,6 +80,8 @@ export default function PlanPage({
   }, [])
 
   // Get user's location
+  const [userLat, setUserLat] = useState<number>(0)
+  const [userLng, setUserLng] = useState<number>(0)
   const [userPosition, setUserPosition] = useState<string>('Somewhere')
   useEffect(() => {
     const helper = async () => {
@@ -94,18 +96,22 @@ export default function PlanPage({
       } else if (navigator.geolocation) {
         tryPos = true
       }
-      if (tryPos) {
-        navigator.geolocation.getCurrentPosition(
-          async (g: GeolocationPosition) => {
-            setUserPosition(
-              await LocationSubtitle({
-                lat: g.coords.latitude,
-                lng: g.coords.longitude,
-              })
-            )
-          }
-        )
+      if (!tryPos) {
+        return
       }
+
+      navigator.geolocation.getCurrentPosition(
+        async (g: GeolocationPosition) => {
+          setUserLat(g.coords.latitude)
+          setUserLng(g.coords.longitude)
+          setUserPosition(
+            await LocationSubtitle({
+              lat: g.coords.latitude,
+              lng: g.coords.longitude,
+            })
+          )
+        }
+      )
     }
     helper()
   }, [])
@@ -168,7 +174,11 @@ export default function PlanPage({
           />
         </TabsContent>
         <TabsContent value="activities">
-          <ActivitiesComponent plan={plan} />
+          <ActivitiesComponent
+            plan={plan}
+            searchLat={userLat}
+            searchLng={userLng}
+          />
         </TabsContent>
         <TabsContent value="confirm">
           <ConfirmComponent />

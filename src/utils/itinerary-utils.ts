@@ -74,6 +74,7 @@ export const createPlan = async (
         startTime: new Date(activity.start?.seconds ?? 0),
         endTime: new Date(activity.end?.seconds ?? 0),
         reasoning: activity.reasoning,
+        searchQuery: activity.searchQuery,
       }
     }) || []
   )

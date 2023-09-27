@@ -6,14 +6,20 @@ import ActivitySelector from './activity-selector'
 
 export default function ActivtiesComponent({
   plan,
+  searchLat,
+  searchLng,
+  searchRadius = 100000,
 }: {
   plan: ActivityBlockType[]
+  searchLat: number
+  searchLng: number
+  searchRadius: number
 }) {
   const [selectedActivityIdx, setSelectedActivityIdx] = useState(0)
 
   const activity = plan[selectedActivityIdx]
 
-  if (!plan || plan.length === 0) {
+  if (!plan || plan.length === 0 || !activity || !searchLat || !searchLng) {
     return <div>Loading...</div>
   }
 
@@ -25,7 +31,12 @@ export default function ActivtiesComponent({
         setSelectedActivityIdx={setSelectedActivityIdx}
       />
       <div className="flex-1 lg:max-w-2xl">
-        <PlaceSearchResults activityBlock={activity} />
+        <PlaceSearchResults
+          activityBlock={activity}
+          startingLat={searchLat}
+          startingLng={searchLng}
+          searchRadius={searchRadius}
+        />
       </div>
     </div>
   )
